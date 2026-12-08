@@ -1,0 +1,16 @@
+RMSE ratio deep / linear AR on the test months (< 1 favours the deep model), 95% intervals
+
+horizon 1: LSTM on causal_raw_t (RMSE 10.71) vs AR(132) on causal_raw_t (RMSE 10.77); ratio 0.994
+   block  24 months: [0.895, 1.104]
+   block  66 months: [0.884, 1.121]
+   block 132 months: [0.907, 1.127]
+
+horizon 6: CNN on causal_smoothed_t-6 (RMSE 20.42) vs AR(132) on causal_raw_t (RMSE 20.78); ratio 0.983
+   block  24 months: [0.876, 1.121]
+   block  66 months: [0.867, 1.144]
+   block 132 months: [0.870, 1.161]
+
+horizon 12: CNN on causal_smoothed_t-6 (RMSE 27.45) vs AR(132) on causal_raw_t (RMSE 28.43); ratio 0.966
+   block  24 months: [0.847, 1.126]
+   block  66 months: [0.839, 1.152]
+   block 132 months: [0.838, 1.165]

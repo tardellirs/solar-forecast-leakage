@@ -1,0 +1,6 @@
+h= 1 causal_smoothed_t-6  chosen lags=132 test RMSE= 11.23 (n=657)  all: 24:11.6 48:11.2 72:11.0 132:11.2 264:11.1 396:11.4
+h= 1 causal_raw_t         chosen lags=132 test RMSE= 10.77 (n=657)  all: 24:10.8 48:10.6 72:10.7 132:10.8 264:10.9 396:11.1
+h= 6 causal_smoothed_t-6  chosen lags=132 test RMSE= 21.13 (n=657)  all: 24:21.5 48:21.3 72:20.8 132:21.1 264:21.1 396:21.8
+h= 6 causal_raw_t         chosen lags=132 test RMSE= 20.78 (n=657)  all: 24:21.4 48:20.8 72:21.1 132:20.8 264:21.0 396:21.2
+h=12 causal_smoothed_t-6  chosen lags=132 test RMSE= 28.71 (n=657)  all: 24:30.2 48:30.2 72:29.2 132:28.7 264:27.9 396:29.9
+h=12 causal_raw_t         chosen lags=132 test RMSE= 28.43 (n=657)  all: 24:30.4 48:29.9 72:30.0 132:28.4 264:28.3 396:28.9

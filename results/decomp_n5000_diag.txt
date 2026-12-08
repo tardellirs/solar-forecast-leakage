@@ -1,0 +1,22 @@
+AR(1) control phi = 0.9182; theoretical h-step RMSE sd*sqrt(1 - phi^2h): h=1: 26.82, h=6: 54.20, h=12: 63.20, h=24: 67.15
+
+Future sensitivity (SSN, alpha 1000, cycle 20, origin + 24 months):
+  global                   max |change in features| = 3.653e+01
+  separate (test block)    max |change in features| = 4.255e+01
+  causal_fixed             max |change in features| = 0.000e+00
+  causal_expand            max |change in features| = 0.000e+00
+
+Global VMD as a two-sided filter (white noise, n = 3288, offsets -60..+60):
+  alpha    200: mode0: future 0.36 (R2 1.0000)  mode1: future 0.34 (R2 1.0000)  mode2: future 0.34 (R2 1.0000)  mode3: future 0.36 (R2 0.9993)
+  alpha   1000: mode0: future 0.38 (R2 1.0000)  mode1: future 0.37 (R2 1.0000)  mode2: future 0.37 (R2 1.0000)  mode3: future 0.39 (R2 0.9997)
+  alpha   5000: mode0: future 0.44 (R2 1.0000)  mode1: future 0.43 (R2 1.0000)  mode2: future 0.42 (R2 1.0000)  mode3: future 0.42 (R2 1.0000)
+
+Convergence of causal decompositions (series, where, alpha, count, hit limit):
+  ('ssn', 'causal_fixed', 200.0, 3157, 0)
+  ('ssn', 'causal_expand', 200.0, 3025, 0)
+  ('ssn', 'causal_fixed', 1000.0, 3157, 0)
+  ('ssn', 'causal_expand', 1000.0, 3025, 0)
+  ('ssn', 'causal_fixed', 5000.0, 3157, 0)
+  ('ssn', 'causal_expand', 5000.0, 3025, 0)
+  ('ar1', 'causal_fixed', 1000.0, 3157, 0)
+  ('ar1', 'causal_expand', 1000.0, 3025, 5)

@@ -1,0 +1,56 @@
+
+Smoothed SSN, origins at least 24 months into the test cycle; test cycles 12-24;
+pooled RMSE on identical target months; n = months per lead
+model                 L=1      L=6     L=12     L=24
+SWPC                18.34    21.98    24.26    24.44
+SWPC-composite      12.12    20.91    24.26    24.44
+McNish-Lincoln      14.06    19.70    22.80    24.95
+AR-B                11.39    20.31    25.33    25.88
+LSTM-B              11.74    19.66    24.94    26.60
+DLinear-B           11.24    19.36    24.34    25.11
+n                    1367     1302     1224     1068
+Per cycle against SWPC: cycles where the model is better / median RMSE ratio / Wilcoxon p
+  McNish-Lincoln 13/13  0.81 p=0.0002    9/13  0.93 p=0.0574    8/13  0.96 p=0.3054    5/13  1.05 p=0.7869
+  AR-B           13/13  0.61 p=0.0002    7/13  0.96 p=0.4143    4/13  1.09 p=0.4143    4/13  1.15 p=0.2163
+  LSTM-B         13/13  0.65 p=0.0002    8/13  0.87 p=0.1909    6/13  1.05 p=0.8926    5/13  1.17 p=0.7354
+  DLinear-B      13/13  0.63 p=0.0002    9/13  0.93 p=0.1677    5/13  1.07 p=0.7354    6/13  1.11 p=0.4973
+Per cycle against SWPC-composite: cycles where the model is better / median RMSE ratio / Wilcoxon p
+  McNish-Lincoln  3/13  1.23 p=0.0171    8/13  0.98 p=0.3054    8/13  0.96 p=0.3054    5/13  1.05 p=0.7869
+  AR-B            8/13  0.90 p=0.3757    6/13  1.01 p=0.9460    4/13  1.09 p=0.4143    4/13  1.15 p=0.2163
+  LSTM-B          9/13  0.92 p=0.3054    8/13  0.93 p=0.4548    6/13  1.05 p=0.8926    5/13  1.17 p=0.7354
+  DLinear-B       7/13  0.93 p=0.3054    8/13  0.99 p=0.4143    5/13  1.07 p=0.7354    6/13  1.11 p=0.4973
+Cycle 24 alone (RMSE):
+  SWPC                20.85    24.74    26.65    28.08
+  SWPC-composite      13.14    23.71    26.65    28.08
+  McNish-Lincoln      10.12    14.27    17.64    19.37
+  AR-B                 9.20    16.24    21.83    18.67
+  LSTM-B               7.72    11.75    17.12    20.50
+  DLinear-B            8.41    14.75    17.20    20.31
+
+Smoothed SSN, origins at least 36 months into the test cycle; test cycles 12-24;
+pooled RMSE on identical target months; n = months per lead
+model                 L=1      L=6     L=12     L=24
+SWPC                16.78    18.68    19.06    18.14
+SWPC-composite      10.73    17.67    19.06    18.14
+McNish-Lincoln      13.23    17.91    19.44    21.26
+AR-B                11.14    19.98    24.17    25.05
+LSTM-B              11.53    18.99    22.36    25.34
+DLinear-B           11.02    18.89    22.85    23.76
+n                    1211     1146     1068      912
+Per cycle against SWPC: cycles where the model is better / median RMSE ratio / Wilcoxon p
+  McNish-Lincoln 13/13  0.82 p=0.0002    9/13  0.95 p=0.5417    6/13  1.01 p=0.8394    3/13  1.38 p=0.2163
+  AR-B           13/13  0.74 p=0.0002    5/13  1.09 p=0.3396    3/13  1.37 p=0.0215    2/13  1.51 p=0.0134
+  LSTM-B         12/13  0.66 p=0.0007    7/13  0.96 p=0.9460    4/13  1.27 p=0.2734    4/13  1.13 p=0.1677
+  DLinear-B      13/13  0.75 p=0.0002    6/13  1.01 p=0.6848    4/13  1.41 p=0.1099    2/13  1.50 p=0.0134
+Per cycle against SWPC-composite: cycles where the model is better / median RMSE ratio / Wilcoxon p
+  McNish-Lincoln  2/13  1.21 p=0.0105    6/13  1.00 p=0.7354    6/13  1.01 p=0.8394    3/13  1.38 p=0.2163
+  AR-B            5/13  1.11 p=0.2439    4/13  1.17 p=0.0803    3/13  1.37 p=0.0215    2/13  1.51 p=0.0134
+  LSTM-B          7/13  0.96 p=1.0000    6/13  1.02 p=0.6355    4/13  1.27 p=0.2734    4/13  1.13 p=0.1677
+  DLinear-B       4/13  1.12 p=0.1677    5/13  1.08 p=0.3054    4/13  1.41 p=0.1099    2/13  1.50 p=0.0134
+Cycle 24 alone (RMSE):
+  SWPC                21.50    25.54    27.13    27.10
+  SWPC-composite      13.29    24.41    27.13    27.10
+  McNish-Lincoln      10.08    14.32    14.34    10.87
+  AR-B                 8.77    15.78    21.21    18.06
+  LSTM-B               7.19    11.12    16.99    20.79
+  DLinear-B            7.98    14.76    17.01    19.23

@@ -1,0 +1,163 @@
+# Separate-block decomposition: spectral partition per block, re-implementation check and counterfactual blocks
+# (scripts/separate_block_*.py). SSN cycle 12, alpha 1000 and 5000; F10.7 alpha 1000.
+
+=== separate_block_spectra.py 1000
+alpha 1000
+A/C. blocks: iterations, converged, best shift of sum(modes) against x (must be 0), centre periods (months), mode sd
+  c12 train     [   0,1283) it= 85 conv=1 shift=+0 resid0= 12.0 periods   644.6    12.9     5.2     2.9   sd  59.0  10.5   7.9   6.3
+  c12 val       [1127,1559) it= 74 conv=1 shift=+0 resid0= 12.4 periods   739.2    13.7     5.5     2.9   sd  61.3  11.4   8.2   7.3
+  c12 train+val [   0,1559) it=108 conv=1 shift=+0 resid0= 11.9 periods   639.3    13.0     5.2     2.9   sd  59.7  10.1   7.9   6.4
+  c12 test      [1403,1694) it=499 conv=0 shift=+0 resid0= 12.5 periods  2009.0   124.0     6.1     3.0   sd  20.3  55.3   7.8   6.6
+  c13 train     [   0,1418) it= 91 conv=1 shift=+0 resid0= 12.0 periods   671.0    12.8     5.2     2.9   sd  58.6  10.2   7.8   6.3
+  c13 val       [1262,1694) it=441 conv=1 shift=+0 resid0= 12.3 periods  6474.8   125.2     6.0     3.0   sd  20.8  53.6   7.4   6.3
+  c13 train+val [   0,1694) it=109 conv=1 shift=+0 resid0= 11.9 periods   643.6    13.1     5.3     2.9   sd  58.7  10.0   7.7   6.3
+  c13 test      [1538,1836) it= 65 conv=1 shift=+0 resid0=  9.9 periods   645.4    12.5     4.8     3.0   sd  42.4   7.6   5.7   5.3
+  c14 train     [   0,1559) it=108 conv=1 shift=+0 resid0= 11.9 periods   639.3    13.0     5.2     2.9   sd  59.7  10.1   7.9   6.4
+  c14 val       [1403,1836) it=498 conv=1 shift=+0 resid0= 12.1 periods  2548.2   124.5     5.9     3.0   sd  16.7  51.8   7.2   6.3
+  c14 train+val [   0,1836) it=113 conv=1 shift=+0 resid0= 11.8 periods   641.1    13.0     5.3     2.9   sd  57.8   9.8   7.6   6.3
+  c14 test      [1680,1974) it=185 conv=1 shift=+0 resid0=  9.8 periods   655.3     8.2     4.5     2.2   sd  41.7   9.8   6.4   5.8
+  c16 train     [   0,1836) it=113 conv=1 shift=+0 resid0= 11.8 periods   641.1    13.0     5.3     2.9   sd  57.8   9.8   7.6   6.3
+  c16 val       [1680,2095) it=101 conv=1 shift=+0 resid0= 10.8 periods   634.3     8.4     3.7     2.2   sd  44.4   9.9   7.2   5.5
+  c16 train+val [   0,2095) it=136 conv=1 shift=+0 resid0= 11.9 periods   644.1    12.7     5.1     3.0   sd  56.5   9.8   7.4   6.1
+  c16 test      [1939,2216) it=236 conv=1 shift=+0 resid0= 10.4 periods   640.9    16.1     5.3     3.6   sd  45.9  11.4   6.4   6.9
+  c20 train     [   0,2341) it=116 conv=1 shift=+0 resid0= 11.7 periods   665.6    13.1     5.2     3.0   sd  56.0  10.0   7.6   6.0
+  c20 val       [2185,2589) it= 60 conv=1 shift=+0 resid0= 12.2 periods   616.7    12.3     4.9     3.1   sd  76.3  12.4   8.1   7.4
+  c20 train+val [   0,2589) it=217 conv=1 shift=+0 resid0= 11.8 periods   646.5    12.9     5.1     3.1   sd  60.3  10.3   7.6   6.1
+  c20 test      [2433,2726) it= 50 conv=1 shift=+0 resid0= 10.8 periods   611.7    12.3     4.1     2.6   sd  74.5   9.6   6.5   5.7
+  c24 train     [   0,2852) it=169 conv=1 shift=+0 resid0= 11.8 periods   658.2    12.8     5.2     3.1   sd  60.7  10.1   7.7   6.1
+  c24 val       [2696,3119) it= 62 conv=1 shift=+0 resid0= 12.0 periods   626.8    11.4     5.0     2.8   sd  68.7   9.1   8.4   5.8
+  c24 train+val [   0,3119) it=284 conv=1 shift=+0 resid0= 11.8 periods   650.6    12.8     5.1     3.0   sd  61.2  10.0   7.7   6.0
+  c24 test      [2963,3251) it= 42 conv=1 shift=+0 resid0=  8.8 periods   608.1    10.7     4.4     2.8   sd  52.8   7.7   6.9   4.6
+
+B. independent re-implementation (own indexing, numpy lstsq form of ridge) vs saved predictions
+  cycle 12 h=12: chosen p=24 lam=0.0001; own test RMSE 2193.19, saved 2193.19, max |own - saved| / sd(saved) = 5.50e-08
+  cycle 12 h=1: chosen p=24 lam=0.01; own test RMSE 247.07, saved 247.07, max |own - saved| / sd(saved) = 6.49e-08
+  cycle 20 h=12: chosen p=24 lam=0.0001; own test RMSE 47.29, saved 47.29, max |own - saved| / sd(saved) = 1.84e-07
+
+=== separate_block_counterfactual.py 1000 12
+SSN alpha 1000 cycle 12; fit block [0,1559) periods    639   13.0    5.2    2.9; p = 24
+  h= 1 none: test RMSE by lambda     20.9     20.9     20.8     22.8     44.2
+  h=12 none: test RMSE by lambda     30.8     30.8     30.5     31.0     46.8
+test block [test_lo-156, test_hi) (as run): iterations 499, converged 0, periods   2009    124    6.1    3.0, sd  20.3  55.3   7.8   6.6
+    all_modes_direct  h= 1 test RMSE by lambda   1936.5    387.9    247.1     78.2     46.4
+    all_modes_direct  h=12 test RMSE by lambda   5847.1   2193.2     92.9    121.8     47.7
+    mode_sum          h= 1 test RMSE by lambda     13.7     14.1     25.3     45.2     47.4
+    mode_sum          h=12 test RMSE by lambda     49.9     48.2     44.6     36.7     47.7
+same block, VMD run to convergence: iterations 546, converged 1, periods   2009    124    6.1    3.0, sd  20.3  55.3   7.8   6.6
+    all_modes_direct  h= 1 test RMSE by lambda   1936.6    387.9    247.1     78.2     46.4
+    all_modes_direct  h=12 test RMSE by lambda   5847.2   2193.2     92.9    121.8     47.7
+    mode_sum          h= 1 test RMSE by lambda     13.7     14.1     25.3     45.2     47.4
+    mode_sum          h=12 test RMSE by lambda     49.9     48.2     44.6     36.7     47.7
+block [test_lo-456, test_hi): iterations 94, converged 1, periods    700   13.7    5.6    2.9, sd  57.8  10.8   7.6   6.8
+    all_modes_direct  h= 1 test RMSE by lambda     99.1      9.9      7.8     15.2     43.5
+    all_modes_direct  h=12 test RMSE by lambda    204.2     25.2     24.0     28.1     46.5
+    mode_sum          h= 1 test RMSE by lambda     10.1     10.1     10.7     18.2     43.6
+    mode_sum          h=12 test RMSE by lambda     21.9     22.3     24.5     29.0     46.5
+block [test_lo-1056, test_hi): iterations 142, converged 1, periods    615   13.3    5.6    2.9, sd  55.6   9.1   7.4   6.1
+    all_modes_direct  h= 1 test RMSE by lambda     97.7     10.0      7.9     15.3     43.5
+    all_modes_direct  h=12 test RMSE by lambda    202.9     23.6     24.2     28.1     46.5
+    mode_sum          h= 1 test RMSE by lambda     10.2     10.1     10.6     18.2     43.6
+    mode_sum          h=12 test RMSE by lambda     22.1     22.6     24.6     29.0     46.5
+block [0, test_hi) (fit block + test): iterations 109, converged 1, periods    644   13.1    5.3    2.9, sd  58.7  10.0   7.7   6.3
+    all_modes_direct  h= 1 test RMSE by lambda      8.3      6.4      6.9     15.3     43.5
+    all_modes_direct  h=12 test RMSE by lambda     22.3     19.4     23.4     28.1     46.5
+    mode_sum          h= 1 test RMSE by lambda     10.2     10.2     10.6     18.2     43.6
+    mode_sum          h=12 test RMSE by lambda     21.9     22.5     24.6     29.0     46.5
+global modes at the test rows: iterations 254, converged 1, periods    668   12.8    5.1    3.1, sd  60.6   9.8   7.5   5.9
+    all_modes_direct  h= 1 test RMSE by lambda     53.9      9.0      8.1     15.3     43.5
+    all_modes_direct  h=12 test RMSE by lambda    102.9     20.8     23.6     28.1     46.5
+    mode_sum          h= 1 test RMSE by lambda     10.5     10.4     10.6     18.2     43.6
+    mode_sum          h=12 test RMSE by lambda     22.0     22.7     24.7     29.0     46.5
+as run, modes 0+1 merged into mode 0, mode 1 := 0: iterations 0, converged 1, periods    469    nan    6.1    3.0, sd  61.0   0.0   7.8   6.6
+    all_modes_direct  h= 1 test RMSE by lambda    461.3     35.7     19.8     19.3     43.4
+    all_modes_direct  h=12 test RMSE by lambda    980.2    129.1     36.6     29.1     46.5
+    mode_sum          h= 1 test RMSE by lambda     11.9     11.3     14.1     20.4     43.5
+    mode_sum          h=12 test RMSE by lambda     52.0     45.5     29.0     29.6     46.4
+
+=== separate_block_spectra.py 5000
+alpha 5000
+A/C. blocks: iterations, converged, best shift of sum(modes) against x (must be 0), centre periods (months), mode sd
+  c12 train     [   0,1283) it=113 conv=1 shift=+0 resid0= 21.8 periods   907.2    13.6     5.2     2.8   sd  51.9   8.2   5.8   4.7
+  c12 val       [1127,1559) it=118 conv=1 shift=+0 resid0= 23.1 periods  1002.0    13.9     4.2     2.9   sd  52.9   8.9   5.1   5.5
+  c12 train+val [   0,1559) it=169 conv=1 shift=+0 resid0= 21.9 periods   879.7    13.7     5.2     2.9   sd  52.3   7.8   5.6   4.7
+  c12 test      [1403,1694) it=189 conv=1 shift=+0 resid0= 19.4 periods  2481.1   127.6     3.9     2.9   sd  19.6  55.1   4.3   5.4
+  c13 train     [   0,1418) it=106 conv=1 shift=+0 resid0= 21.8 periods   950.7    13.6     5.2     2.9   sd  51.3   7.9   5.7   4.5
+  c13 val       [1262,1694) it=325 conv=1 shift=+0 resid0= 18.0 periods  7809.1   131.1     4.9     2.9   sd  20.0  53.3   4.9   5.1
+  c13 train+val [   0,1694) it=150 conv=1 shift=+0 resid0= 21.6 periods   880.2    13.8     5.2     2.9   sd  51.5   7.7   5.5   4.6
+  c13 test      [1538,1836) it= 86 conv=1 shift=+0 resid0= 16.2 periods   839.6    12.9     4.7     2.9   sd  37.2   6.0   4.3   3.9
+  c14 train     [   0,1559) it=169 conv=1 shift=+0 resid0= 21.9 periods   879.7    13.7     5.2     2.9   sd  52.3   7.8   5.6   4.7
+  c14 val       [1403,1836) it=123 conv=1 shift=+0 resid0= 19.6 periods   740.6    13.3     3.8     2.9   sd  47.9   6.3   4.0   5.1
+  c14 train+val [   0,1836) it=172 conv=1 shift=+0 resid0= 21.3 periods   876.1    13.6     5.2     2.9   sd  50.7   7.6   5.4   4.6
+  c14 test      [1680,1974) it= 61 conv=1 shift=+0 resid0= 16.8 periods   836.3     8.2     4.7     2.6   sd  36.6   8.2   5.0   3.4
+  c16 train     [   0,1836) it=172 conv=1 shift=+0 resid0= 21.3 periods   876.1    13.6     5.2     2.9   sd  50.7   7.6   5.4   4.6
+  c16 val       [1680,2095) it= 62 conv=1 shift=+0 resid0= 18.9 periods   847.8     8.2     4.3     2.6   sd  38.2   8.1   5.0   3.2
+  c16 train+val [   0,2095) it=248 conv=1 shift=+0 resid0= 21.6 periods   881.1     8.7     4.8     2.9   sd  49.7   6.2   5.3   4.4
+  c16 test      [1939,2216) it= 86 conv=1 shift=+0 resid0= 20.2 periods   822.2     8.8     3.7     2.8   sd  40.3   6.1   5.5   2.9
+  c20 train     [   0,2341) it=183 conv=1 shift=+0 resid0= 20.9 periods   928.3    13.9     5.1     2.9   sd  48.9   7.7   5.5   4.4
+  c20 val       [2185,2589) it=179 conv=1 shift=+0 resid0= 25.0 periods   838.6    12.3     5.0     2.5   sd  65.4   9.5   6.0   4.2
+  c20 train+val [   0,2589) it=159 conv=1 shift=+0 resid0= 21.6 periods   896.6    13.9     5.1     2.9   sd  52.6   7.8   5.5   4.3
+  c20 test      [2433,2726) it= 53 conv=1 shift=+0 resid0= 22.4 periods   815.3    11.7     4.0     2.5   sd  65.0   7.5   5.0   4.2
+  c24 train     [   0,2852) it=132 conv=1 shift=+0 resid0= 21.6 periods   909.2    13.9     5.1     2.9   sd  52.8   7.7   5.6   4.2
+  c24 val       [2696,3119) it=145 conv=1 shift=+0 resid0= 22.8 periods   836.7    11.8     3.8     2.8   sd  59.4   6.8   5.6   4.3
+  c24 train+val [   0,3119) it=121 conv=1 shift=+0 resid0= 21.6 periods   891.8    13.6     5.1     2.9   sd  53.2   7.6   5.6   4.3
+  c24 test      [2963,3251) it=138 conv=1 shift=+0 resid0= 15.9 periods   747.2    11.6     4.4     2.7   sd  47.3   5.8   5.3   3.8
+
+B. independent re-implementation (own indexing, numpy lstsq form of ridge) vs saved predictions
+  cycle 12 h=12: chosen p=24 lam=0.01; own test RMSE 585.47, saved 585.47, max |own - saved| / sd(saved) = 5.33e-08
+  cycle 12 h=1: chosen p=24 lam=0.0001; own test RMSE 1473.55, saved 1473.55, max |own - saved| / sd(saved) = 7.76e-08
+  cycle 20 h=12: chosen p=24 lam=0.0001; own test RMSE 34.09, saved 34.09, max |own - saved| / sd(saved) = 1.30e-07
+
+=== separate_block_counterfactual.py 5000 12
+SSN alpha 5000 cycle 12; fit block [0,1559) periods    880   13.7    5.2    2.9; p = 24
+  h= 1 none: test RMSE by lambda     20.9     20.9     20.8     22.8     44.2
+  h=12 none: test RMSE by lambda     30.8     30.8     30.5     31.0     46.8
+test block [test_lo-156, test_hi) (as run): iterations 189, converged 1, periods   2481    128    3.9    2.9, sd  19.6  55.1   4.3   5.4
+    all_modes_direct  h= 1 test RMSE by lambda   4320.0   1473.6    223.7     42.8     45.5
+    all_modes_direct  h=12 test RMSE by lambda   2657.0    504.3    585.5    138.4     47.0
+    mode_sum          h= 1 test RMSE by lambda     17.2     17.6     23.9     43.6     47.4
+    mode_sum          h=12 test RMSE by lambda     28.2     26.9     30.4     34.2     47.3
+same block, VMD run to convergence: iterations 189, converged 1, periods   2481    128    3.9    2.9, sd  19.6  55.1   4.3   5.4
+    all_modes_direct  h= 1 test RMSE by lambda   4320.0   1473.6    223.7     42.8     45.5
+    all_modes_direct  h=12 test RMSE by lambda   2657.0    504.3    585.5    138.4     47.0
+    mode_sum          h= 1 test RMSE by lambda     17.2     17.6     23.9     43.6     47.4
+    mode_sum          h=12 test RMSE by lambda     28.2     26.9     30.4     34.2     47.3
+block [test_lo-456, test_hi): iterations 141, converged 1, periods    953   14.1    5.7    2.9, sd  50.5   8.5   5.7   5.1
+    all_modes_direct  h= 1 test RMSE by lambda    117.1     16.3     13.1     17.9     43.3
+    all_modes_direct  h=12 test RMSE by lambda    113.9     21.1     21.8     26.1     46.2
+    mode_sum          h= 1 test RMSE by lambda     16.3     16.2     16.5     21.7     43.9
+    mode_sum          h=12 test RMSE by lambda     20.3     20.8     22.3     28.8     46.3
+block [test_lo-1056, test_hi): iterations 194, converged 1, periods    809    8.3    5.3    2.9, sd  49.7   5.6   5.3   4.6
+    all_modes_direct  h= 1 test RMSE by lambda    662.1     66.9     29.6     20.2     43.4
+    all_modes_direct  h=12 test RMSE by lambda    704.6     48.4     37.3     26.6     46.2
+    mode_sum          h= 1 test RMSE by lambda     17.0     16.8     17.3     22.6     43.9
+    mode_sum          h=12 test RMSE by lambda     25.3     24.3     23.7     29.1     46.3
+block [0, test_hi) (fit block + test): iterations 150, converged 1, periods    880   13.8    5.2    2.9, sd  51.5   7.7   5.5   4.6
+    all_modes_direct  h= 1 test RMSE by lambda     10.3     10.9     12.0     17.8     43.3
+    all_modes_direct  h=12 test RMSE by lambda     17.7     18.9     20.6     25.9     46.2
+    mode_sum          h= 1 test RMSE by lambda     16.2     16.2     16.4     21.5     43.9
+    mode_sum          h=12 test RMSE by lambda     19.8     20.4     21.9     28.6     46.3
+global modes at the test rows: iterations 126, converged 1, periods    920   13.7    5.1    2.9, sd  52.9   7.4   5.5   4.2
+    all_modes_direct  h= 1 test RMSE by lambda     17.2     11.2     12.1     17.9     43.4
+    all_modes_direct  h=12 test RMSE by lambda     22.1     18.7     20.6     26.0     46.2
+    mode_sum          h= 1 test RMSE by lambda     16.5     16.4     16.7     21.7     43.9
+    mode_sum          h=12 test RMSE by lambda     20.0     20.6     22.1     28.7     46.3
+as run, modes 0+1 merged into mode 0, mode 1 := 0: iterations 0, converged 1, periods    536    nan    3.9    2.9, sd  59.9   0.0   4.3   5.4
+    all_modes_direct  h= 1 test RMSE by lambda    302.7     49.7     28.0     20.2     42.8
+    all_modes_direct  h=12 test RMSE by lambda    564.4     42.2     27.5     26.8     46.0
+    mode_sum          h= 1 test RMSE by lambda     16.8     16.8     18.0     21.6     43.4
+    mode_sum          h=12 test RMSE by lambda     26.9     25.4     24.0     28.4     46.1
+
+=== separate_block_f107.py 1000
+F10.7 alpha 1000: block, iterations, converged, best shift, centre periods (days), mode sd
+  c22 train     [    0, 6726) it=499 conv=0 shift=+0 periods  11055.4     63.3     26.5     14.5   sd  49.2   8.7  11.8   5.1
+  c22 val       [ 6603,10562) it=437 conv=1 shift=+0 periods  27370.8     52.1     26.4     13.3   sd  52.3  10.1  13.7   5.2
+  c22 train+val [    0,10562) it=499 conv=0 shift=+0 periods  14196.9     56.9     26.4     13.9   sd  50.4   9.2  12.6   5.1
+  c22 test      [10439,14184) it=499 conv=0 shift=+0 periods  26917.9     53.5     26.2     13.0   sd  55.1   9.4  15.6   4.9
+  c23 train     [    0,10562) it=499 conv=0 shift=+0 periods  14196.9     56.9     26.4     13.9   sd  50.4   9.2  12.6   5.1
+  c23 val       [10439,14184) it=499 conv=0 shift=+0 periods  26917.9     53.5     26.2     13.0   sd  55.1   9.4  15.6   4.9
+  c23 train+val [    0,14184) it=499 conv=0 shift=+0 periods  16492.5     56.7     26.4     13.6   sd  51.6   9.3  13.6   5.1
+  c23 test      [14061,18689) it=138 conv=1 shift=+0 periods  18698.8     26.2      4.4      2.3   sd  45.1  15.0   5.5   4.8
+  c24 train     [    0,14184) it=499 conv=0 shift=+0 periods  16492.5     56.7     26.4     13.6   sd  51.6   9.3  13.6   5.1
+  c24 val       [14061,18689) it=138 conv=1 shift=+0 periods  18698.8     26.2      4.4      2.3   sd  45.1  15.0   5.5   4.8
+  c24 train+val [    0,18689) it=251 conv=1 shift=+0 periods  14272.5     28.2     13.5      2.3   sd  50.7  14.9   5.5   2.5
+  c24 test      [18566,22706) it=413 conv=1 shift=+0 periods  27770.6     24.2      5.3      2.8   sd  28.0  10.5   4.0   3.9

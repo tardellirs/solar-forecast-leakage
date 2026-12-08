@@ -1,0 +1,37 @@
+4-parameter fits to complete cycles (monthly SSN): c per cycle
+  1:-2.00 2:0.59 3:0.87 4:0.90 5:-2.00 6:-0.93 7:-2.00 8:0.90 9:0.28 10:0.89 11:0.57 12:0.95 13:0.90 14:0.95 15:-0.73 16:0.56 17:0.86 18:0.79 19:0.91 20:0.87 21:0.76 22:0.84 23:0.43 24:0.25
+calibration with all cycles 1-24 / 6-24 (published: b = 15.6 + 8.18 A^-1/4, c = 0.42):
+  cycles 1-24: b = 16.1 + 7.69 A^-1/4, c = 0.77
+  cycles 6-24: b = 20.3 + 6.72 A^-1/4, c = 0.79
+  test cycle 12: calibrated on cycles 1-11: b = 15.3 + 8.20 A^-1/4, c = 0.57
+  test cycle 13: calibrated on cycles 1-12: b = 15.5 + 8.09 A^-1/4, c = 0.58
+  test cycle 14: calibrated on cycles 1-13: b = 15.3 + 8.11 A^-1/4, c = 0.59
+  test cycle 15: calibrated on cycles 1-14: b = 15.5 + 7.85 A^-1/4, c = 0.73
+  test cycle 16: calibrated on cycles 1-15: b = 14.9 + 8.13 A^-1/4, c = 0.59
+  test cycle 17: calibrated on cycles 1-16: b = 14.7 + 8.14 A^-1/4, c = 0.58
+  test cycle 18: calibrated on cycles 1-17: b = 15.2 + 8.05 A^-1/4, c = 0.59
+  test cycle 19: calibrated on cycles 1-18: b = 15.8 + 7.83 A^-1/4, c = 0.69
+  test cycle 20: calibrated on cycles 1-19: b = 16.3 + 7.59 A^-1/4, c = 0.79
+  test cycle 21: calibrated on cycles 1-20: b = 15.4 + 7.77 A^-1/4, c = 0.82
+  test cycle 22: calibrated on cycles 1-21: b = 15.9 + 7.73 A^-1/4, c = 0.79
+  test cycle 23: calibrated on cycles 1-22: b = 15.6 + 7.74 A^-1/4, c = 0.81
+  test cycle 24: calibrated on cycles 1-23: b = 15.8 + 7.77 A^-1/4, c = 0.79
+
+SWPC procedure, origins >= minimum + 24, pooled RMSE
+  coefficients                                    L=1      L=6     L=12     L=24
+  published                                     18.34    21.98    24.26    24.44
+  causal recalibration                          17.55    20.59    22.32    22.47
+  all-cycle recalibration (this procedure)      16.88    19.68    21.06    20.67
+
+origins >= minimum + 36: pooled RMSE (n = 1211, 1146, 1068, 912)
+  SWPC                16.78    18.68    19.06    18.14
+  McNish-Lincoln      12.86    17.31    18.95    21.18
+  AR-B                11.14    19.98    24.17    25.05
+  LSTM-B              11.53    18.99    22.36    25.34
+  DLinear-B           11.02    18.89    22.85    23.76
+
+origins < minimum + 24 (no SWPC forecast): pooled RMSE (n = 325, 390, 468, 624)
+  McNish-Lincoln      14.68    25.49    35.82    50.04
+  AR-B                10.36    21.65    32.34    49.63
+  LSTM-B               8.34    16.96    28.79    54.30
+  DLinear-B           10.05    23.00    35.45    50.37

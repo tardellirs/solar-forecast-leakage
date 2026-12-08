@@ -1,0 +1,13 @@
+
+F10.7 daily: window 96, test from 2016-04-20 to 2022-12-31; RMSE in training std units
+   lead      n      none    global    causal   persistence
+      1   2447     0.104     0.001     0.119       0.111
+      7   2447     0.202     0.013     0.214       0.266
+     18   2447     0.218     0.071     0.225       0.299
+     27   2447     0.223     0.101     0.228       0.256
+
+Monthly mean SSN: window 132, test from 1968-03-01 to 2022-12-01; RMSE in training std units
+   lead      n      none    global    causal   persistence
+      1    658     0.335     0.000     0.376       0.368
+      6    658     0.451     0.007     0.497       0.534
+     12    658     0.541     0.025     0.645       0.720

@@ -1,0 +1,204 @@
+
+f107, float32, 3 cycles: pooled test RMSE (ratio to no decomposition); lags and penalty chosen on validation
+  where           alpha use                            h=1              h=7             h=18             h=27
+  none                  direct                18.26 (1.00)     25.49 (1.00)     24.70 (1.00)     25.44 (1.00)
+  causal_fixed     1000 all_modes_direct      37.98 (2.08)     48.94 (1.92)     25.05 (1.01)     29.50 (1.16)
+  causal_fixed     1000 mode_sum              23.75 (1.30)     71.48 (2.80)     25.19 (1.02)     25.71 (1.01)
+  causal_fixed     1000 modes_plus_raw        18.48 (1.01)     27.15 (1.07)     25.05 (1.01)     25.72 (1.01)
+  causal_fixed      200 all_modes_direct      21.99 (1.20)     34.62 (1.36)     25.08 (1.02)     29.55 (1.16)
+  causal_fixed      200 mode_sum              20.89 (1.14)     47.39 (1.86)     24.94 (1.01)     26.23 (1.03)
+  causal_fixed      200 modes_plus_raw        19.20 (1.05)     28.11 (1.10)     25.09 (1.02)     27.80 (1.09)
+  causal_fixed     5000 all_modes_direct      82.92 (4.54)    104.63 (4.11)     33.65 (1.36)     55.42 (2.18)
+  causal_fixed     5000 mode_sum              20.49 (1.12)     56.78 (2.23)     24.98 (1.01)     25.38 (1.00)
+  causal_fixed     5000 modes_plus_raw        23.38 (1.28)     47.12 (1.85)     25.35 (1.03)     29.31 (1.15)
+  causal_long      1000 all_modes_direct      24.89 (1.36)     29.60 (1.16)     25.00 (1.01)     28.29 (1.11)
+  causal_long      1000 mode_sum              18.02 (0.99)     28.25 (1.11)     25.64 (1.04)     26.00 (1.02)
+  causal_long      1000 modes_plus_raw        20.81 (1.14)     26.26 (1.03)     24.96 (1.01)     28.21 (1.11)
+  causal_long       200 all_modes_direct      19.66 (1.08)     23.63 (0.93)     25.07 (1.02)     27.15 (1.07)
+  causal_long       200 mode_sum              17.72 (0.97)     26.42 (1.04)     27.31 (1.11)     26.67 (1.05)
+  causal_long       200 modes_plus_raw        22.46 (1.23)     30.76 (1.21)     25.05 (1.01)     27.53 (1.08)
+  causal_long      5000 all_modes_direct      87.20 (4.78)     78.93 (3.10)     24.94 (1.01)     33.14 (1.30)
+  causal_long      5000 mode_sum              19.75 (1.08)     60.87 (2.39)     25.30 (1.02)     25.55 (1.00)
+  causal_long      5000 modes_plus_raw        19.78 (1.08)     25.27 (0.99)     24.87 (1.01)     25.98 (1.02)
+  global           1000 all_modes_direct       6.90 (0.38)     11.00 (0.43)     12.24 (0.50)     14.62 (0.57)
+  global           1000 mode_sum               8.97 (0.49)     11.52 (0.45)     12.97 (0.53)     21.01 (0.83)
+  global           1000 modes_plus_raw         3.05 (0.17)     10.13 (0.40)     12.16 (0.49)     13.45 (0.53)
+  global            200 all_modes_direct       0.98 (0.05)     11.52 (0.45)     14.32 (0.58)     17.26 (0.68)
+  global            200 mode_sum               4.10 (0.22)     14.29 (0.56)     18.41 (0.75)     24.41 (0.96)
+  global            200 modes_plus_raw         0.87 (0.05)      9.26 (0.36)     13.99 (0.57)     17.81 (0.70)
+  global           5000 all_modes_direct       9.62 (0.53)     11.77 (0.46)     13.32 (0.54)     13.57 (0.53)
+  global           5000 mode_sum              11.50 (0.63)     13.11 (0.51)     14.29 (0.58)     16.62 (0.65)
+  global           5000 modes_plus_raw         6.19 (0.34)     10.62 (0.42)     12.76 (0.52)     13.60 (0.53)
+  separate         1000 all_modes_direct      41.84 (2.29)     35.73 (1.40)     56.79 (2.30)     67.63 (2.66)
+  separate         1000 mode_sum              31.04 (1.70)     45.74 (1.79)     82.79 (3.35)     62.17 (2.44)
+  separate         1000 modes_plus_raw        19.34 (1.06)     30.89 (1.21)     58.52 (2.37)     67.12 (2.64)
+  separate          200 all_modes_direct      20.95 (1.15)     20.39 (0.80)     24.48 (0.99)     32.36 (1.27)
+  separate          200 mode_sum              20.23 (1.11)     26.57 (1.04)     43.18 (1.75)     26.51 (1.04)
+  separate          200 modes_plus_raw        21.26 (1.16)     18.38 (0.72)     24.42 (0.99)     32.06 (1.26)
+  separate         5000 all_modes_direct      18.61 (1.02)     25.57 (1.00)     63.22 (2.56)     34.19 (1.34)
+  separate         5000 mode_sum              14.04 (0.77)     29.34 (1.15)     36.32 (1.47)     28.65 (1.13)
+  separate         5000 modes_plus_raw        17.78 (0.97)     28.03 (1.10)     65.80 (2.66)     36.53 (1.44)
+
+f107, float64, 3 cycles: pooled test RMSE (ratio to no decomposition); lags and penalty chosen on validation
+  where           alpha use                            h=1              h=7             h=18             h=27
+  none                  direct                18.26 (1.00)     25.49 (1.00)     24.70 (1.00)     25.44 (1.00)
+  causal_fixed     1000 all_modes_direct      37.98 (2.08)     48.94 (1.92)     25.05 (1.01)     29.50 (1.16)
+  causal_fixed     1000 mode_sum              23.75 (1.30)     71.48 (2.80)     25.19 (1.02)     25.71 (1.01)
+  causal_fixed     1000 modes_plus_raw        18.48 (1.01)     27.15 (1.07)     25.05 (1.01)     25.72 (1.01)
+  causal_fixed      200 all_modes_direct      21.99 (1.20)     34.62 (1.36)     25.08 (1.02)     29.55 (1.16)
+  causal_fixed      200 mode_sum              20.89 (1.14)     47.39 (1.86)     24.94 (1.01)     26.23 (1.03)
+  causal_fixed      200 modes_plus_raw        19.20 (1.05)     28.11 (1.10)     25.09 (1.02)     27.80 (1.09)
+  causal_fixed     5000 all_modes_direct      82.92 (4.54)    104.63 (4.11)     33.65 (1.36)     55.42 (2.18)
+  causal_fixed     5000 mode_sum              20.49 (1.12)     56.78 (2.23)     24.98 (1.01)     25.38 (1.00)
+  causal_fixed     5000 modes_plus_raw        23.38 (1.28)     47.12 (1.85)     25.35 (1.03)     29.31 (1.15)
+  causal_long      1000 all_modes_direct      24.89 (1.36)     29.60 (1.16)     25.00 (1.01)     28.29 (1.11)
+  causal_long      1000 mode_sum              18.02 (0.99)     28.25 (1.11)     25.64 (1.04)     26.00 (1.02)
+  causal_long      1000 modes_plus_raw        20.81 (1.14)     26.26 (1.03)     24.96 (1.01)     28.21 (1.11)
+  causal_long       200 all_modes_direct      19.66 (1.08)     23.63 (0.93)     25.07 (1.02)     27.15 (1.07)
+  causal_long       200 mode_sum              17.72 (0.97)     26.42 (1.04)     27.31 (1.11)     26.67 (1.05)
+  causal_long       200 modes_plus_raw        22.46 (1.23)     30.76 (1.21)     25.05 (1.01)     27.53 (1.08)
+  causal_long      5000 all_modes_direct      87.20 (4.78)     78.93 (3.10)     24.94 (1.01)     33.14 (1.30)
+  causal_long      5000 mode_sum              19.75 (1.08)     60.87 (2.39)     25.30 (1.02)     25.55 (1.00)
+  causal_long      5000 modes_plus_raw        19.78 (1.08)     25.27 (0.99)     24.87 (1.01)     25.98 (1.02)
+  global           1000 all_modes_direct       6.90 (0.38)     11.00 (0.43)     12.24 (0.50)     14.62 (0.57)
+  global           1000 mode_sum               8.97 (0.49)     11.52 (0.45)     12.97 (0.53)     21.01 (0.83)
+  global           1000 modes_plus_raw         3.05 (0.17)     10.13 (0.40)     12.16 (0.49)     13.45 (0.53)
+  global            200 all_modes_direct       0.98 (0.05)     11.52 (0.45)     14.32 (0.58)     17.26 (0.68)
+  global            200 mode_sum               4.10 (0.22)     14.29 (0.56)     18.41 (0.75)     24.41 (0.96)
+  global            200 modes_plus_raw         0.87 (0.05)      9.26 (0.36)     13.99 (0.57)     17.81 (0.70)
+  global           5000 all_modes_direct       9.62 (0.53)     11.77 (0.46)     13.32 (0.54)     13.57 (0.53)
+  global           5000 mode_sum              11.50 (0.63)     13.11 (0.51)     14.29 (0.58)     16.62 (0.65)
+  global           5000 modes_plus_raw         6.19 (0.34)     10.62 (0.42)     12.76 (0.52)     13.60 (0.53)
+  separate         1000 all_modes_direct      41.84 (2.29)     35.73 (1.40)     56.79 (2.30)     67.63 (2.66)
+  separate         1000 mode_sum              31.04 (1.70)     45.74 (1.79)     82.79 (3.35)     62.17 (2.44)
+  separate         1000 modes_plus_raw        19.34 (1.06)     30.89 (1.21)     58.52 (2.37)     67.12 (2.64)
+  separate          200 all_modes_direct      20.95 (1.15)     20.39 (0.80)     24.48 (0.99)     32.36 (1.27)
+  separate          200 mode_sum              20.23 (1.11)     26.57 (1.04)     43.18 (1.75)     26.51 (1.04)
+  separate          200 modes_plus_raw        21.26 (1.16)     18.38 (0.72)     24.42 (0.99)     32.06 (1.26)
+  separate         5000 all_modes_direct      18.61 (1.02)     25.57 (1.00)     63.22 (2.56)     34.19 (1.34)
+  separate         5000 mode_sum              14.04 (0.77)     29.34 (1.15)     36.32 (1.47)     28.65 (1.13)
+  separate         5000 modes_plus_raw        17.78 (0.97)     28.03 (1.10)     65.80 (2.66)     36.53 (1.44)
+
+f107, float32: per-cycle RMSE against no decomposition: cycles won / median ratio / Wilcoxon p  (only 3 cycles: descriptive, p cannot go below 0.25)
+  causal_fixed     1000 all_modes_direct   1/3  1.01 p=0.750   1/3  1.02 p=0.500   2/3  1.00 p=1.000   1/3  1.00 p=0.750
+  causal_fixed     1000 mode_sum           0/3  1.26 p=0.250   0/3  1.07 p=0.250   0/3  1.01 p=0.250   1/3  1.01 p=0.500
+  causal_fixed     1000 modes_plus_raw     1/3  1.00 p=0.750   2/3  1.00 p=1.000   2/3  0.99 p=1.000   2/3  1.00 p=1.000
+  causal_fixed      200 all_modes_direct   1/3  1.01 p=0.750   2/3  0.99 p=1.000   2/3  1.00 p=1.000   2/3  1.00 p=1.000
+  causal_fixed      200 mode_sum           1/3  1.07 p=0.500   0/3  1.10 p=0.250   0/3  1.01 p=0.250   1/3  1.02 p=0.500
+  causal_fixed      200 modes_plus_raw     1/3  1.00 p=0.750   2/3  1.00 p=1.000   2/3  0.99 p=1.000   2/3  1.00 p=1.000
+  causal_fixed     5000 all_modes_direct   0/3  1.03 p=0.250   2/3  1.00 p=1.000   1/3  1.00 p=0.750   1/3  1.01 p=0.500
+  causal_fixed     5000 mode_sum           0/3  1.08 p=0.250   0/3  1.06 p=0.250   1/3  1.01 p=0.500   2/3  1.00 p=0.750
+  causal_fixed     5000 modes_plus_raw     1/3  1.00 p=0.750   2/3  0.99 p=1.000   2/3  1.00 p=1.000   1/3  1.01 p=0.750
+  causal_long      1000 all_modes_direct   0/3  1.18 p=0.250   0/3  1.14 p=0.250   1/3  1.00 p=0.750   0/3  1.05 p=0.250
+  causal_long      1000 mode_sum           1/3  1.02 p=0.750   1/3  1.00 p=0.750   0/3  1.03 p=0.250   1/3  1.00 p=0.750
+  causal_long      1000 modes_plus_raw     0/3  1.09 p=0.250   0/3  1.01 p=0.250   2/3  1.00 p=1.000   1/3  1.03 p=0.500
+  causal_long       200 all_modes_direct   0/3  1.07 p=0.250   2/3  1.00 p=0.750   1/3  1.00 p=0.750   1/3  1.06 p=0.500
+  causal_long       200 mode_sum           1/3  1.03 p=0.750   2/3  0.99 p=1.000   0/3  1.01 p=0.250   1/3  1.01 p=0.500
+  causal_long       200 modes_plus_raw     0/3  1.25 p=0.250   1/3  1.04 p=0.500   2/3  1.00 p=1.000   1/3  1.06 p=0.500
+  causal_long      5000 all_modes_direct   0/3  1.06 p=0.250   1/3  1.01 p=0.750   1/3  1.01 p=0.750   0/3  1.02 p=0.250
+  causal_long      5000 mode_sum           0/3  1.05 p=0.250   0/3  1.12 p=0.250   0/3  1.01 p=0.250   2/3  1.00 p=1.000
+  causal_long      5000 modes_plus_raw     0/3  1.03 p=0.250   3/3  0.99 p=0.250   2/3  1.00 p=1.000   1/3  1.01 p=0.500
+  global           1000 all_modes_direct   3/3  0.38 p=0.250   3/3  0.46 p=0.250   3/3  0.57 p=0.250   3/3  0.63 p=0.250
+  global           1000 mode_sum           3/3  0.49 p=0.250   3/3  0.46 p=0.250   3/3  0.58 p=0.250   3/3  0.84 p=0.250
+  global           1000 modes_plus_raw     3/3  0.17 p=0.250   3/3  0.42 p=0.250   3/3  0.56 p=0.250   3/3  0.58 p=0.250
+  global            200 all_modes_direct   3/3  0.05 p=0.250   3/3  0.49 p=0.250   3/3  0.64 p=0.250   3/3  0.71 p=0.250
+  global            200 mode_sum           3/3  0.25 p=0.250   3/3  0.56 p=0.250   3/3  0.80 p=0.250   3/3  0.97 p=0.250
+  global            200 modes_plus_raw     3/3  0.05 p=0.250   3/3  0.39 p=0.250   3/3  0.63 p=0.250   3/3  0.75 p=0.250
+  global           5000 all_modes_direct   3/3  0.50 p=0.250   3/3  0.47 p=0.250   3/3  0.61 p=0.250   3/3  0.57 p=0.250
+  global           5000 mode_sum           3/3  0.71 p=0.250   3/3  0.51 p=0.250   3/3  0.63 p=0.250   3/3  0.68 p=0.250
+  global           5000 modes_plus_raw     3/3  0.34 p=0.250   3/3  0.43 p=0.250   3/3  0.58 p=0.250   3/3  0.58 p=0.250
+  separate         1000 all_modes_direct   1/3  1.16 p=0.750   2/3  0.84 p=1.000   2/3  0.99 p=1.000   1/3  1.38 p=0.750
+  separate         1000 mode_sum           2/3  0.68 p=1.000   2/3  0.85 p=1.000   2/3  0.98 p=1.000   2/3  0.98 p=1.000
+  separate         1000 modes_plus_raw     1/3  1.05 p=1.000   1/3  1.24 p=1.000   1/3  1.24 p=0.750   1/3  1.22 p=0.750
+  separate          200 all_modes_direct   1/3  1.26 p=0.750   3/3  0.81 p=0.250   3/3  0.99 p=0.250   2/3  0.99 p=1.000
+  separate          200 mode_sum           2/3  0.80 p=1.000   2/3  0.93 p=1.000   1/3  1.79 p=0.500   2/3  0.99 p=1.000
+  separate          200 modes_plus_raw     1/3  1.28 p=0.750   3/3  0.71 p=0.250   3/3  0.99 p=0.250   2/3  0.99 p=1.000
+  separate         5000 all_modes_direct   1/3  1.02 p=0.750   2/3  0.84 p=0.750   1/3  1.03 p=0.750   1/3  1.37 p=0.500
+  separate         5000 mode_sum           2/3  0.87 p=0.750   1/3  1.19 p=0.500   1/3  1.58 p=0.500   2/3  0.97 p=1.000
+  separate         5000 modes_plus_raw     2/3  0.91 p=1.000   1/3  1.20 p=1.000   1/3  1.03 p=0.750   0/3  1.32 p=0.250
+
+f107, float32: pooled test MAE (ratio to no decomposition)
+  none                0 direct                 4.79 (1.00)     13.14 (1.00)     14.24 (1.00)     14.60 (1.00)
+  causal_fixed     1000 all_modes_direct       6.91 (1.44)     15.25 (1.16)     14.45 (1.01)     15.55 (1.06)
+  causal_fixed     1000 mode_sum               6.91 (1.44)     17.43 (1.33)     14.58 (1.02)     14.86 (1.02)
+  causal_fixed     1000 modes_plus_raw         5.30 (1.11)     13.50 (1.03)     14.38 (1.01)     14.82 (1.02)
+  causal_fixed      200 all_modes_direct       6.04 (1.26)     14.47 (1.10)     14.46 (1.02)     15.70 (1.08)
+  causal_fixed      200 mode_sum               5.98 (1.25)     17.00 (1.29)     14.39 (1.01)     15.07 (1.03)
+  causal_fixed      200 modes_plus_raw         5.36 (1.12)     13.62 (1.04)     14.40 (1.01)     15.41 (1.06)
+  causal_fixed     5000 all_modes_direct       7.30 (1.52)     14.93 (1.14)     15.61 (1.10)     16.11 (1.10)
+  causal_fixed     5000 mode_sum               8.33 (1.74)     15.28 (1.16)     14.39 (1.01)     14.62 (1.00)
+  causal_fixed     5000 modes_plus_raw         5.76 (1.20)     13.60 (1.04)     14.49 (1.02)     15.21 (1.04)
+  causal_long      1000 all_modes_direct      10.00 (2.09)     15.20 (1.16)     14.47 (1.02)     16.28 (1.11)
+  causal_long      1000 mode_sum               7.29 (1.52)     15.81 (1.20)     14.88 (1.05)     15.22 (1.04)
+  causal_long      1000 modes_plus_raw         6.50 (1.36)     13.50 (1.03)     14.39 (1.01)     16.18 (1.11)
+  causal_long       200 all_modes_direct       6.76 (1.41)     13.34 (1.02)     14.50 (1.02)     15.52 (1.06)
+  causal_long       200 mode_sum               6.51 (1.36)     14.68 (1.12)     15.52 (1.09)     15.02 (1.03)
+  causal_long       200 modes_plus_raw         6.54 (1.37)     14.55 (1.11)     14.43 (1.01)     15.73 (1.08)
+  causal_long      5000 all_modes_direct       8.45 (1.77)     15.47 (1.18)     14.46 (1.02)     17.10 (1.17)
+  causal_long      5000 mode_sum               7.48 (1.56)     15.44 (1.17)     14.68 (1.03)     14.94 (1.02)
+  causal_long      5000 modes_plus_raw         6.01 (1.26)     13.15 (1.00)     14.36 (1.01)     15.06 (1.03)
+  global           1000 all_modes_direct       1.84 (0.38)      3.07 (0.23)      3.87 (0.27)      6.01 (0.41)
+  global           1000 mode_sum               2.39 (0.50)      3.75 (0.29)      4.80 (0.34)     11.17 (0.76)
+  global           1000 modes_plus_raw         0.95 (0.20)      2.90 (0.22)      3.80 (0.27)      5.18 (0.35)
+  global            200 all_modes_direct       0.29 (0.06)      3.46 (0.26)      5.90 (0.41)      8.31 (0.57)
+  global            200 mode_sum               1.24 (0.26)      5.87 (0.45)      9.07 (0.64)     13.58 (0.93)
+  global            200 modes_plus_raw         0.26 (0.05)      2.74 (0.21)      5.76 (0.40)      8.36 (0.57)
+  global           5000 all_modes_direct       2.89 (0.60)      3.94 (0.30)      4.94 (0.35)      5.49 (0.38)
+  global           5000 mode_sum               4.25 (0.89)      5.23 (0.40)      5.98 (0.42)      8.07 (0.55)
+  global           5000 modes_plus_raw         1.95 (0.41)      3.50 (0.27)      4.65 (0.33)      5.44 (0.37)
+  separate         1000 all_modes_direct      13.58 (2.84)     14.51 (1.10)     27.37 (1.92)     36.63 (2.51)
+  separate         1000 mode_sum               6.54 (1.37)     17.00 (1.29)     32.67 (2.29)     27.79 (1.90)
+  separate         1000 modes_plus_raw         8.20 (1.71)     17.37 (1.32)     30.57 (2.15)     35.38 (2.42)
+  separate          200 all_modes_direct       7.14 (1.49)      9.89 (0.75)     14.12 (0.99)     18.65 (1.28)
+  separate          200 mode_sum               5.84 (1.22)     14.05 (1.07)     22.77 (1.60)     15.57 (1.07)
+  separate          200 modes_plus_raw         7.04 (1.47)      9.36 (0.71)     14.00 (0.98)     18.44 (1.26)
+  separate         5000 all_modes_direct       6.82 (1.43)     13.55 (1.03)     32.70 (2.30)     22.51 (1.54)
+  separate         5000 mode_sum               5.66 (1.18)     13.85 (1.05)     21.42 (1.50)     16.75 (1.15)
+  separate         5000 modes_plus_raw         6.58 (1.37)     17.59 (1.34)     33.73 (2.37)     24.65 (1.69)
+
+f107, float32: stop rule of protocol 9 (effect of global or separate mode_sum below 10% of RMSE?)
+  global    alpha   1000: effect h=1: +51% h=7: +55% h=18: +47% h=27: +17%
+  global    alpha    200: effect h=1: +78% h=7: +44% h=18: +25% h=27: +4%
+  global    alpha   5000: effect h=1: +37% h=7: +49% h=18: +42% h=27: +35%
+  separate  alpha   1000: effect h=1: -70% h=7: -79% h=18: -235% h=27: -144%
+  separate  alpha    200: effect h=1: -11% h=7: -4% h=18: -75% h=27: -4%
+  separate  alpha   5000: effect h=1: +23% h=7: -15% h=18: -47% h=27: -13%
+
+Selection effect (f107, float32): pooled RMSE chosen on validation / best on test; penalty chosen at the low edge / inside / high edge of the grid
+  causal_fixed     1000 all_modes_direct    37.98/  15.66   48.94/  23.14   25.05/  24.48   29.50/  24.97   4/8/0
+  causal_fixed     1000 mode_sum            23.75/  16.53   71.48/  24.51   25.19/  24.97   25.71/  25.18   5/7/0
+  causal_fixed     1000 modes_plus_raw      18.48/  15.40   27.15/  23.09   25.05/  24.48   25.72/  24.97   0/12/0
+  causal_fixed      200 all_modes_direct    21.99/  15.50   34.62/  23.11   25.08/  24.46   29.55/  24.91   3/9/0
+  causal_fixed      200 mode_sum            20.89/  15.86   47.39/  24.34   24.94/  24.91   26.23/  25.14   4/8/0
+  causal_fixed      200 modes_plus_raw      19.20/  15.30   28.11/  23.08   25.09/  24.45   27.80/  24.92   0/12/0
+  causal_fixed     5000 all_modes_direct    82.92/  16.67  104.63/  23.61   33.65/  24.57   55.42/  25.21   4/8/0
+  causal_fixed     5000 mode_sum            20.49/  17.95   56.78/  24.09   24.98/  24.83   25.38/  25.17   6/6/0
+  causal_fixed     5000 modes_plus_raw      23.38/  16.07   47.12/  23.42   25.35/  24.54   29.31/  25.13   0/12/0
+  causal_long      1000 all_modes_direct    24.89/  16.79   29.60/  23.60   25.00/  24.60   28.29/  25.11   1/11/0
+  causal_long      1000 mode_sum            18.02/  16.65   28.25/  24.61   25.64/  25.51   26.00/  25.24   3/9/0
+  causal_long      1000 modes_plus_raw      20.81/  15.94   26.26/  23.31   24.96/  24.58   28.21/  25.05   0/12/0
+  causal_long       200 all_modes_direct    19.66/  16.53   23.63/  23.58   25.07/  24.56   27.15/  25.00   1/11/0
+  causal_long       200 mode_sum            17.72/  16.38   26.42/  24.09   27.31/  25.01   26.67/  25.05   4/8/0
+  causal_long       200 modes_plus_raw      22.46/  16.30   30.76/  23.49   25.05/  24.53   27.53/  24.98   0/12/0
+  causal_long      5000 all_modes_direct    87.20/  17.03   78.93/  23.49   24.94/  24.57   33.14/  25.06   4/8/0
+  causal_long      5000 mode_sum            19.75/  17.16   60.87/  24.09   25.30/  25.21   25.55/  25.28   4/8/0
+  causal_long      5000 modes_plus_raw      19.78/  16.42   25.27/  23.29   24.87/  24.50   25.98/  24.94   0/12/0
+  global           1000 all_modes_direct     6.90/   6.90   11.00/  11.00   12.24/  12.22   14.62/  14.62   12/0/0
+  global           1000 mode_sum             8.97/   8.97   11.52/  11.32   12.97/  12.97   21.01/  21.01   7/5/0
+  global           1000 modes_plus_raw       3.05/   3.05   10.13/  10.13   12.16/  12.16   13.45/  13.45   12/0/0
+  global            200 all_modes_direct     0.98/   0.98   11.52/  11.52   14.32/  14.32   17.26/  17.26   12/0/0
+  global            200 mode_sum             4.10/   4.07   14.29/  13.97   18.41/  18.41   24.41/  23.89   5/7/0
+  global            200 modes_plus_raw       0.87/   0.87    9.26/   9.10   13.99/  13.99   17.81/  17.81   12/0/0
+  global           5000 all_modes_direct     9.62/   9.47   11.77/  11.63   13.32/  13.23   13.57/  13.55   10/2/0
+  global           5000 mode_sum            11.50/  11.50   13.11/  13.04   14.29/  14.29   16.62/  16.62   8/4/0
+  global           5000 modes_plus_raw       6.19/   6.19   10.62/  10.61   12.76/  12.76   13.60/  13.54   12/0/0
+  none                0 direct              18.26/  16.43   25.49/  23.30   24.70/  24.51   25.44/  25.04   2/10/0
+  separate         1000 all_modes_direct    41.84/  15.36   35.73/  22.65   56.79/  23.28   67.63/  25.54   0/11/1
+  separate         1000 mode_sum            31.04/  12.68   45.74/  21.17   82.79/  21.57   62.17/  24.59   5/7/0
+  separate         1000 modes_plus_raw      19.34/  15.42   30.89/  21.98   58.52/  23.17   67.12/  23.80   0/9/3
+  separate          200 all_modes_direct    20.95/  13.79   20.39/  17.74   24.48/  23.34   32.36/  24.87   0/12/0
+  separate          200 mode_sum            20.23/  13.16   26.57/  17.29   43.18/  21.85   26.51/  25.02   3/9/0
+  separate          200 modes_plus_raw      21.26/  13.65   18.38/  17.58   24.42/  23.26   32.06/  24.87   0/12/0
+  separate         5000 all_modes_direct    18.61/  14.76   25.57/  23.51   63.22/  23.82   34.19/  26.97   0/11/1
+  separate         5000 mode_sum            14.04/  12.82   29.34/  20.69   36.32/  22.11   28.65/  24.83   3/9/0
+  separate         5000 modes_plus_raw      17.78/  16.14   28.03/  22.80   65.80/  24.33   36.53/  25.32   0/9/3

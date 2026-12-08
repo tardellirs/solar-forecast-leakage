@@ -1,0 +1,5 @@
+1. AR-B / AR-A, smoothed SSN at effective lead L (record from 1849): pooled RMSE ratio [95 % interval, 4000 resamples of the test cycles], mde80, median per-cycle ratio
+  L= 1: 0.954 [0.933, 0.972]  mde80  2.9 %  median 0.943  (11 cycles)
+  L= 6: 0.969 [0.936, 0.998]  mde80  4.9 %  median 0.976  (11 cycles)
+  L=12: 0.976 [0.966, 0.991]  mde80  1.8 %  median 0.986  (11 cycles)
+  L=24: 0.958 [0.925, 0.995]  mde80  5.5 %  median 0.991  (11 cycles)

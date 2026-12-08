@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this repository."
+title: "Effective lead time and decomposition leakage in data-driven forecasts of solar activity indices: code, protocol and results"
+type: software
+authors:
+  - family-names: Stekel
+    given-names: Tardelli Ronan Coelho
+    affiliation: "Federal Institute of São Paulo (IFSP)"
+license: MIT
+repository-code: "https://github.com/tardellirs/solar-forecast-leakage"
+version: 0.1.0
+keywords:
+  - solar cycle
+  - sunspot number
+  - F10.7
+  - forecast verification
+  - data leakage
+  - variational mode decomposition

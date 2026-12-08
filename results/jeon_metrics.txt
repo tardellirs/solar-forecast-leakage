@@ -1,0 +1,76 @@
+Exploratory (deviation D16): Jeon et al. (2026) and Simsek et al. (2026) comparisons on saved predictions.
+Precision float32 (inference.py MAIN). SSN test cycles 12-24, F10.7 22-24 (3 cycles: no leave-one-out).
+
+(1) Retained fraction of the global artefact in the separate variant, Jeon's metric on MAE
+    pooled / median over cycles / [range leaving one cycle out]; 1 = keeps all of it, < 0 = worse than causal
+  ssn, CAUSAL = causal_fixed
+    alpha use                                       h=1                       h=6                      h=12                      h=24
+      200 mode_sum             0.95  0.92 [ 0.94, 0.95]  0.74  0.85 [ 0.71, 0.82]  0.78  0.90 [ 0.75, 0.83]  0.79  0.98 [ 0.69, 0.89]
+      200 all_modes_direct     0.54  0.52 [ 0.52, 0.58]  0.32  0.59 [ 0.27, 0.44]  0.26  0.19 [ 0.23, 0.29]  0.13  0.06 [ 0.09, 0.18]
+      200 modes_plus_raw       0.51  0.50 [ 0.47, 0.57]  0.34  0.59 [ 0.30, 0.44]  0.23  0.19 [ 0.19, 0.27]  0.11  0.07 [ 0.06, 0.18]
+     1000 mode_sum             0.95  1.01 [ 0.94, 1.01] -0.49  0.51 [-0.68, 0.39]  0.66  0.83 [ 0.61, 0.77]  0.58  0.78 [ 0.48, 0.71]
+     1000 all_modes_direct    -0.98  0.42 [-1.15, 0.19] -2.21  0.27 [-2.55, 0.22]-11.19  0.19 [-12.58, 0.07] -8.29  0.06 [-9.64,-0.04]
+     1000 modes_plus_raw      -0.83  0.29 [-0.97, 0.16] -1.39  0.22 [-1.62, 0.21] -0.07  0.29 [-0.14, 0.20] -7.64 -0.00 [-8.88,-0.23]
+     5000 mode_sum             1.04  1.05 [ 1.03, 1.06]  0.20  0.75 [ 0.11, 0.64]  0.69  0.72 [ 0.67, 0.74]  0.66  0.79 [ 0.60, 0.78]
+     5000 all_modes_direct   -10.77 -0.01 [-11.94,-0.16] -4.32  0.19 [-4.88,-0.09] -3.19  0.36 [-3.63,-0.33] -2.62  0.28 [-3.05, 0.05]
+     5000 modes_plus_raw      -1.36  0.05 [-1.52,-0.00] -0.61  0.18 [-0.70, 0.02] -1.18  0.28 [-1.39, 0.17] -0.73  0.29 [-0.97, 0.21]
+  ssn, CAUSAL = causal_expand
+    alpha use                                       h=1                       h=6                      h=12                      h=24
+      200 mode_sum             0.94  0.91 [ 0.94, 0.95]  0.73  0.84 [ 0.70, 0.81]  0.75  0.86 [ 0.72, 0.80]  0.69  0.99 [ 0.62, 0.83]
+      200 all_modes_direct     0.54  0.52 [ 0.51, 0.57]  0.32  0.59 [ 0.28, 0.44]  0.29  0.31 [ 0.27, 0.32]  0.10  0.10 [ 0.05, 0.14]
+      200 modes_plus_raw       0.49  0.49 [ 0.46, 0.55]  0.33  0.57 [ 0.29, 0.43]  0.22  0.21 [ 0.19, 0.25]  0.10  0.13 [ 0.05, 0.16]
+     1000 mode_sum             0.95  1.01 [ 0.94, 1.01] -0.72  0.51 [-0.92, 0.29]  0.51  0.78 [ 0.46, 0.69]  0.25  0.35 [ 0.06, 0.48]
+     1000 all_modes_direct    -1.03  0.40 [-1.20, 0.17] -2.26  0.29 [-2.63, 0.20]-12.46  0.24 [-14.06,-0.02] -9.26  0.10 [-10.84,-0.14]
+     1000 modes_plus_raw      -0.86  0.28 [-1.00, 0.15] -1.39  0.25 [-1.63, 0.21] -0.15  0.20 [-0.23, 0.15] -8.12  0.08 [-9.47,-0.30]
+     5000 mode_sum             1.04  1.05 [ 1.03, 1.06]  0.17  0.74 [ 0.07, 0.62]  0.66  0.72 [ 0.63, 0.71]  0.62  0.71 [ 0.56, 0.75]
+     5000 all_modes_direct   -11.33  0.00 [-12.57,-0.21] -3.57  0.27 [-4.41, 0.07] -3.41  0.29 [-3.87,-0.40] -2.80  0.26 [-3.26, 0.02]
+     5000 modes_plus_raw      -1.45  0.05 [-1.61,-0.04] -0.68  0.05 [-0.78,-0.03] -1.19  0.19 [-1.47, 0.17] -0.55  0.23 [-0.89, 0.31]
+  f107, CAUSAL = causal_fixed
+    alpha use                                       h=1                       h=7                      h=18                      h=27
+      200 mode_sum             0.14  0.14                0.26  0.44               -1.53 -1.30               -0.65 -0.20              
+      200 all_modes_direct    -0.21 -0.29                0.41  0.37                0.04  0.04               -0.39  0.01              
+      200 modes_plus_raw      -0.32 -0.46                0.39  0.39                0.05  0.04               -0.42  0.01              
+     1000 mode_sum             0.09  0.75                0.03  0.32               -1.85  0.05               -3.42  0.04              
+     1000 all_modes_direct    -1.32  0.20                0.13  0.31               -1.23  0.01               -1.57 -1.83              
+     1000 modes_plus_raw      -0.64  0.07               -0.38 -0.97               -1.54 -1.17               -1.53 -1.22              
+     5000 mode_sum             0.65  0.65                0.14  0.21               -0.82 -0.83               -0.31  0.06              
+     5000 all_modes_direct     0.15  0.05                0.15  0.36               -1.60 -0.03               -0.59 -0.74              
+     5000 modes_plus_raw      -0.19  0.07               -0.39 -0.61               -1.95 -0.06               -0.95 -1.05              
+  f107, CAUSAL = causal_long
+    alpha use                                       h=1                       h=7                      h=18                      h=27
+      200 mode_sum             0.11  0.15                0.06  0.29               -1.18 -0.64               -0.68 -0.16              
+      200 all_modes_direct    -0.06 -0.07                0.35  0.39                0.05  0.05               -0.43  0.04              
+      200 modes_plus_raw      -0.08 -0.18                0.44  0.41                0.05  0.04               -0.51  0.04              
+     1000 mode_sum             0.16  0.77               -0.12  0.29               -1.77  0.04               -3.11 -0.01              
+     1000 all_modes_direct    -0.97  0.33                0.07  0.34               -1.22  0.02               -1.41 -1.77              
+     1000 modes_plus_raw      -0.34  0.22               -0.38 -1.04               -1.54 -1.14               -1.22 -1.18              
+     5000 mode_sum             0.56  0.58                0.17  0.19               -0.77 -0.80               -0.25  0.06              
+     5000 all_modes_direct     0.33  0.08                0.19  0.40               -1.91 -0.03               -0.75 -1.20              
+     5000 modes_plus_raw      -0.14  0.07               -0.46 -0.81               -1.99 -0.05               -1.04 -1.19              
+
+(3) Forecasts clipped to the range of the series before the test cycle (as Jeon et al.): RMSE ratio to none
+    unclipped -> clipped, pooled over cycles; in brackets the worst cycle's ratio, unclipped -> clipped
+  ssn
+    alpha   200 mode_sum          h=1: sep  0.30-> 0.30 [ 0.38-> 0.38] glob 0.26->0.26 | h=6: sep  0.64-> 0.63 [ 1.34-> 1.23] glob 0.49->0.49 | h=12: sep  0.85-> 0.85 [ 1.12-> 1.10] glob 0.78->0.77 | h=24: sep  0.94-> 0.94 [ 1.11-> 1.10] glob 0.91->0.92
+    alpha   200 all_modes_direct  h=1: sep  0.56-> 0.55 [ 0.86-> 0.86] glob 0.05->0.05 | h=6: sep  0.85-> 0.81 [ 2.21-> 1.98] glob 0.18->0.18 | h=12: sep  0.89-> 0.89 [ 1.16-> 1.16] glob 0.57->0.57 | h=24: sep  0.95-> 0.95 [ 1.13-> 1.12] glob 0.61->0.61
+    alpha  1000 mode_sum          h=1: sep  0.52-> 0.52 [ 0.88-> 0.84] glob 0.50->0.50 | h=6: sep  2.10-> 1.73 [ 7.80-> 6.09] glob 0.48->0.48 | h=12: sep  0.86-> 0.85 [ 1.64-> 1.58] glob 0.68->0.68 | h=24: sep  0.94-> 0.93 [ 1.32-> 1.29] glob 0.83->0.83
+    alpha  1000 all_modes_direct  h=1: sep  3.04-> 2.25 [11.82-> 8.38] glob 0.20->0.20 | h=6: sep  5.39-> 2.35 [21.71-> 8.96] glob 0.30->0.30 | h=12: sep 17.36-> 2.09 [72.21-> 7.73] glob 0.55->0.55 | h=24: sep 10.38-> 1.95 [40.40-> 6.60] glob 0.60->0.60
+    alpha  5000 mode_sum          h=1: sep  0.86-> 0.86 [ 1.00-> 1.00] glob 0.87->0.87 | h=6: sep  1.32-> 1.22 [ 3.92-> 3.36] glob 0.70->0.70 | h=12: sep  0.87-> 0.87 [ 1.39-> 1.38] glob 0.67->0.67 | h=24: sep  0.84-> 0.84 [ 1.37-> 1.36] glob 0.70->0.70
+    alpha  5000 all_modes_direct  h=1: sep 17.40-> 3.25 [70.49->12.40] glob 0.46->0.46 | h=6: sep  7.49-> 2.47 [30.27-> 9.13] glob 0.44->0.44 | h=12: sep  4.80-> 2.20 [19.28-> 7.62] glob 0.55->0.55 | h=24: sep  3.98-> 1.74 [15.08-> 5.68] glob 0.58->0.58
+  f107
+    alpha   200 mode_sum          h=1: sep  1.11-> 0.98 [ 1.22-> 1.09] glob 0.23->0.39 | h=7: sep  1.04-> 1.06 [ 1.41-> 1.38] glob 0.56->0.60 | h=18: sep  1.80-> 1.52 [ 2.09-> 1.92] glob 0.74->0.73 | h=27: sep  1.06-> 1.06 [ 1.18-> 1.17] glob 0.94->0.94
+    alpha   200 all_modes_direct  h=1: sep  1.13-> 1.13 [ 1.34-> 1.34] glob 0.05->0.34 | h=7: sep  0.80-> 0.81 [ 0.83-> 0.86] glob 0.45->0.48 | h=18: sep  0.99-> 0.99 [ 0.99-> 0.99] glob 0.58->0.57 | h=27: sep  1.25-> 1.24 [ 1.77-> 1.74] glob 0.66->0.66
+    alpha  1000 mode_sum          h=1: sep  1.69-> 1.25 [ 1.97-> 1.55] glob 0.49->0.59 | h=7: sep  1.79-> 1.34 [ 2.31-> 1.78] glob 0.45->0.48 | h=18: sep  3.34-> 2.03 [ 4.83-> 2.88] glob 0.52->0.52 | h=27: sep  2.39-> 1.72 [ 3.29-> 2.32] glob 0.81->0.81
+    alpha  1000 all_modes_direct  h=1: sep  2.29-> 1.92 [ 2.64-> 2.39] glob 0.38->0.49 | h=7: sep  1.13-> 1.15 [ 1.39-> 1.50] glob 0.43->0.46 | h=18: sep  2.30-> 1.92 [ 3.28-> 2.71] glob 0.50->0.49 | h=27: sep  2.07-> 1.81 [ 2.75-> 2.37] glob 0.56->0.56
+    alpha  5000 mode_sum          h=1: sep  0.77-> 0.90 [ 1.33-> 1.33] glob 0.63->0.74 | h=7: sep  1.15-> 1.13 [ 1.28-> 1.27] glob 0.51->0.55 | h=18: sep  1.47-> 1.45 [ 1.59-> 1.56] glob 0.58->0.57 | h=27: sep  1.10-> 1.10 [ 1.28-> 1.28] glob 0.64->0.64
+    alpha  5000 all_modes_direct  h=1: sep  1.02-> 1.04 [ 1.57-> 1.25] glob 0.53->0.62 | h=7: sep  1.00-> 1.05 [ 1.16-> 1.29] glob 0.46->0.49 | h=18: sep  2.56-> 2.10 [ 3.63-> 2.94] glob 0.54->0.53 | h=27: sep  1.32-> 1.31 [ 1.53-> 1.51] glob 0.52->0.52
+
+(2) Reconstruction floor of the global VMD over the test months, and the global one-step RMSE against it
+  ssn: test months/days 1692
+    alpha   200: floor    4.97 | global h=1 mode_sum    6.25 (1.26 x floor) | all_modes_direct    1.27 (0.26 x floor) | none   23.97   [VMD iterations 383, converged True]
+    alpha  1000: floor   11.34 | global h=1 mode_sum   11.89 (1.05 x floor) | all_modes_direct    4.90 (0.43 x floor) | none   23.97   [VMD iterations 254, converged True]
+    alpha  5000: floor   20.82 | global h=1 mode_sum   20.84 (1.00 x floor) | all_modes_direct   11.05 (0.53 x floor) | none   23.97   [VMD iterations 126, converged True]
+  f107: test months/days 12144
+    alpha   200: floor    3.71 | global h=1 mode_sum    4.14 (1.12 x floor) | all_modes_direct    0.99 (0.27 x floor) | none   18.41   [VMD iterations 146, converged True]
+    alpha  1000: floor    8.61 | global h=1 mode_sum    9.05 (1.05 x floor) | all_modes_direct    6.95 (0.81 x floor) | none   18.41   [VMD iterations 415, converged True]
+    alpha  5000: floor   11.61 | global h=1 mode_sum   11.58 (1.00 x floor) | all_modes_direct    9.70 (0.84 x floor) | none   18.41   [VMD iterations 499, converged False]

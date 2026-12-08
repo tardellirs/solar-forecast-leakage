@@ -1,0 +1,58 @@
+Decomposition vs none (float32). ratio = pooled RMSE variant / none. cyc = cycles won / Wilcoxon p on per-cycle RMSE (protocol: primary for ssn; descriptive with 3 cycles). LOO = range of the pooled ratio leaving one cycle out; top = largest share of one cycle in the variant's squared error. DM p (squared error) at Bartlett bandwidth rule / 24 / 66 months, '*' = significant at 5 % with the fixed-b critical value; DMa = the same on absolute error, 24 months. CI = 95 % circular block bootstrap, blocks (24, 66, 132) months. mde = ratio change detectable with power 80 % (largest bootstrap se over block lengths). skill = 1 - MSE / MSE(reference) against persistence (skP), McNish-Lincoln (skML) and the strongest reference on the same test months (skB, with its name), each for the variant and for none; every reference skill is in the CSV, including skill_bestval (the reference chosen on the validation cycles of each test cycle, protocol 8).
+series  where          alpha use                 h  ratio          cyc           LOO  top  DM rule   DM 24m   DM 66m  DMa 24m         CI 24         CI 66        CI 132   mde    skP   skP0   skML  skML0    skB   skB0           best   mini  risi  maxi  decl
+ssn     causal_expand   1000 mode_sum            1  1.105  0/13 0.0002 [ 1.10, 1.11] 0.12  0.0000*  0.0000*  0.0000*  0.0000* [1.066,1.150] [1.074,1.141] [1.076,1.134] 0.057 -0.004  0.179 -0.028  0.159 -0.050  0.141         analog   1.09  1.22  1.02  1.13
+ssn     causal_expand   1000 mode_sum            6  1.044  4/13 0.1272 [ 1.04, 1.06] 0.16  0.1740   0.1796   0.0880   0.0284* [0.977,1.110] [0.992,1.098] [0.993,1.091] 0.095  0.319  0.376  0.113  0.187  0.021  0.102         analog   1.09  1.16  0.94  1.09
+ssn     causal_expand   1000 mode_sum           12  1.048  6/13 0.3757 [ 1.03, 1.06] 0.19  0.1285   0.1521   0.1237   0.1208  [0.986,1.111] [0.991,1.101] [0.987,1.102] 0.087  0.484  0.530 -0.010  0.080 -0.010  0.080 mcnish_lincoln   0.90  1.16  0.97  1.07
+ssn     causal_expand   1000 mode_sum           24  1.051  4/13 0.0574 [ 1.03, 1.09] 0.20  0.2548   0.2562   0.2551   0.0814  [0.960,1.132] [0.955,1.136] [0.961,1.131] 0.132  0.632  0.667 -0.176 -0.065 -0.176 -0.065 mcnish_lincoln   0.71  1.10  1.15  1.06
+ssn     causal_expand   1000 modes_channels      1  1.029  4/13 0.0942 [ 1.01, 1.04] 0.13  0.0665   0.0849   0.1100   0.0462  [1.002,1.064] [1.000,1.065] [0.999,1.066] 0.048  0.130  0.179  0.108  0.159  0.089  0.141         analog   1.02  1.02  1.04  1.02
+ssn     causal_expand   1000 modes_channels      6  0.975  7/13 0.4973 [ 0.97, 0.99] 0.14  0.1879   0.2037   0.2254   0.5305  [0.940,1.011] [0.936,1.013] [0.935,1.015] 0.061  0.407  0.376  0.227  0.187  0.147  0.102         analog   1.07  1.00  0.93  1.01
+ssn     causal_expand   1000 modes_channels     12  1.001  6/13 0.8926 [ 0.99, 1.02] 0.12  0.9535   0.9562   0.9570   0.7391  [0.961,1.044] [0.960,1.043] [0.959,1.046] 0.063  0.528  0.530  0.078  0.080  0.078  0.080 mcnish_lincoln   1.04  1.00  0.99  1.00
+ssn     causal_expand   1000 modes_channels     24  0.956  6/13 0.9460 [ 0.93, 0.99] 0.15  0.3672   0.3694   0.3824   0.6817  [0.879,1.048] [0.880,1.060] [0.881,1.051] 0.142  0.695  0.667  0.026 -0.065  0.026 -0.065 mcnish_lincoln   0.75  0.92  1.03  1.03
+ssn     causal_fixed    1000 mode_sum            1  1.175  1/13 0.0005 [ 1.15, 1.19] 0.15  0.0000*  0.0000*  0.0000*  0.0000* [1.116,1.242] [1.118,1.237] [1.107,1.235] 0.081 -0.134  0.179 -0.162  0.159 -0.186  0.141         analog   1.11  1.33  1.11  1.16
+ssn     causal_fixed    1000 mode_sum            6  1.142  5/13 0.0479 [ 1.10, 1.16] 0.19  0.0124*  0.0245*  0.0244*  0.0017* [1.038,1.260] [1.039,1.252] [1.032,1.249] 0.151  0.186  0.376 -0.060  0.187 -0.170  0.102         analog   1.10  1.31  1.07  1.12
+ssn     causal_fixed    1000 mode_sum           12  1.203  4/13 0.0574 [ 1.16, 1.23] 0.21  0.0012*  0.0061*  0.0148*  0.0004* [1.089,1.319] [1.077,1.327] [1.058,1.329] 0.178  0.319  0.530 -0.333  0.080 -0.333  0.080 mcnish_lincoln   0.97  1.24  1.22  1.18
+ssn     causal_fixed    1000 mode_sum           24  1.149  2/13 0.0171 [ 1.09, 1.21] 0.27  0.0433*  0.0451*  0.0688   0.0007* [1.017,1.286] [1.004,1.280] [0.993,1.273] 0.199  0.561  0.667 -0.406 -0.065 -0.406 -0.065 mcnish_lincoln   0.76  1.12  1.27  1.24
+ssn     causal_fixed    1000 modes_channels      1  1.009  6/13 0.5417 [ 1.00, 1.01] 0.11  0.3626   0.3689   0.3795   0.1831  [0.990,1.029] [0.990,1.030] [0.990,1.029] 0.029  0.164  0.179  0.143  0.159  0.125  0.141         analog   1.03  1.00  0.98  1.04
+ssn     causal_fixed    1000 modes_channels      6  0.976  7/13 0.4143 [ 0.97, 0.99] 0.14  0.1684   0.1860   0.1653   0.4546  [0.941,1.009] [0.944,1.008] [0.942,1.007] 0.051  0.406  0.376  0.226  0.187  0.146  0.102         analog   1.11  0.96  0.93  1.02
+ssn     causal_fixed    1000 modes_channels     12  1.028  5/13 0.2163 [ 1.02, 1.04] 0.16  0.1399   0.1753   0.1780   0.1120  [0.988,1.066] [0.988,1.065] [0.989,1.061] 0.055  0.503  0.530  0.028  0.080  0.028  0.080 mcnish_lincoln   1.23  1.05  1.00  1.01
+ssn     causal_fixed    1000 modes_channels     24  0.993  6/13 0.9460 [ 0.97, 1.01] 0.15  0.8317   0.8323   0.8411   0.2573  [0.940,1.060] [0.941,1.067] [0.945,1.063] 0.093  0.671  0.667 -0.051 -0.065 -0.051 -0.065 mcnish_lincoln   1.01  0.95  1.01  1.01
+ssn     global          1000 mode_sum            1  0.500 13/13 0.0002 [ 0.49, 0.51] 0.11  0.0000*  0.0000*  0.0000*  0.0000* [0.478,0.522] [0.478,0.524] [0.478,0.522] 0.067  0.795  0.179  0.790  0.159  0.785  0.141         analog   0.67  0.49  0.49  0.50
+ssn     global          1000 mode_sum            6  0.537 13/13 0.0002 [ 0.52, 0.55] 0.13  0.0000*  0.0000*  0.0000*  0.0000* [0.503,0.575] [0.499,0.580] [0.501,0.580] 0.114  0.820  0.376  0.765  0.187  0.741  0.102         analog   0.61  0.49  0.52  0.59
+ssn     global          1000 mode_sum           12  0.760 13/13 0.0002 [ 0.75, 0.77] 0.13  0.0000*  0.0000*  0.0000*  0.0000* [0.718,0.804] [0.721,0.802] [0.731,0.789] 0.084  0.728  0.530  0.468  0.080  0.468  0.080 mcnish_lincoln   0.67  0.66  0.74  0.88
+ssn     global          1000 mode_sum           24  0.840 11/13 0.0327 [ 0.83, 0.88] 0.16  0.0176*  0.0183*  0.0258*  0.0177* [0.763,0.936] [0.763,0.951] [0.766,0.937] 0.173  0.765  0.667  0.249 -0.065  0.249 -0.065 mcnish_lincoln   0.71  0.83  0.83  0.98
+ssn     global          1000 modes_channels      1  0.406 13/13 0.0002 [ 0.40, 0.41] 0.12  0.0000*  0.0000*  0.0000*  0.0000* [0.385,0.425] [0.386,0.424] [0.388,0.423] 0.071  0.865  0.179  0.862  0.159  0.859  0.141         analog   0.48  0.40  0.42  0.38
+ssn     global          1000 modes_channels      6  0.437 13/13 0.0002 [ 0.43, 0.45] 0.12  0.0000*  0.0000*  0.0000*  0.0000* [0.400,0.474] [0.401,0.473] [0.406,0.473] 0.128  0.881  0.376  0.845  0.187  0.829  0.102         analog   0.46  0.39  0.41  0.49
+ssn     global          1000 modes_channels     12  0.814 13/13 0.0002 [ 0.81, 0.83] 0.13  0.0000*  0.0000*  0.0000*  0.0000* [0.769,0.863] [0.770,0.861] [0.776,0.853] 0.085  0.688  0.530  0.390  0.080  0.390  0.080 mcnish_lincoln   0.68  0.73  0.78  0.93
+ssn     global          1000 modes_channels     24  0.867  9/13 0.2734 [ 0.85, 0.92] 0.18  0.0696   0.0715   0.0852   0.0822  [0.763,0.990] [0.759,0.991] [0.757,0.988] 0.210  0.749  0.667  0.199 -0.065  0.199 -0.065 mcnish_lincoln   0.63  0.90  0.86  1.01
+ssn     separate        1000 mode_sum            1  0.530 13/13 0.0002 [ 0.50, 0.54] 0.15  0.0000*  0.0000*  0.0000*  0.0000* [0.499,0.565] [0.494,0.576] [0.490,0.581] 0.132  0.769  0.179  0.764  0.159  0.759  0.141         analog   0.79  0.50  0.52  0.53
+ssn     separate        1000 mode_sum            6  1.017 11/13 0.0266 [ 0.72, 1.09] 0.54  0.8512   0.8824   0.9162   0.4062  [0.808,1.248] [0.723,1.335] [0.678,1.432] 0.751  0.354  0.376  0.159  0.187  0.071  0.102         analog   2.50  0.89  0.90  1.02
+ssn     separate        1000 mode_sum           12  0.870 11/13 0.0681 [ 0.83, 0.90] 0.16  0.0003*  0.0013*  0.0050*  0.0006* [0.806,0.941] [0.798,0.954] [0.789,0.962] 0.154  0.644  0.530  0.304  0.080  0.304  0.080 mcnish_lincoln   0.96  0.77  0.84  0.97
+ssn     separate        1000 mode_sum           24  0.871  9/13 0.1272 [ 0.85, 0.90] 0.14  0.0838   0.0855   0.0909   0.3001  [0.769,0.998] [0.771,1.012] [0.785,0.990] 0.210  0.748  0.667  0.193 -0.065  0.193 -0.065 mcnish_lincoln   0.60  0.88  0.86  1.06
+ssn     separate        1000 modes_channels      1  0.510 13/13 0.0002 [ 0.47, 0.52] 0.20  0.0000*  0.0000*  0.0000*  0.0000* [0.470,0.554] [0.455,0.569] [0.447,0.586] 0.217  0.786  0.179  0.781  0.159  0.776  0.141         analog   0.82  0.50  0.48  0.51
+ssn     separate        1000 modes_channels      6  1.199 10/13 0.1677 [ 0.78, 1.29] 0.61  0.1415   0.2384   0.4037   0.7321  [0.901,1.517] [0.774,1.642] [0.662,1.745] 0.993  0.103  0.376 -0.168  0.187 -0.289  0.102         analog   3.64  1.02  0.98  1.15
+ssn     separate        1000 modes_channels     12  1.089 10/13 0.2734 [ 0.89, 1.14] 0.39  0.3497   0.4370   0.4956   0.7440  [0.900,1.341] [0.870,1.354] [0.843,1.378] 0.435  0.442  0.530 -0.092  0.080 -0.092  0.080 mcnish_lincoln   2.53  0.95  0.84  1.14
+ssn     separate        1000 modes_channels     24  1.318  5/13 0.6848 [ 0.96, 1.42] 0.56  0.1127   0.1177   0.2156   0.0786  [1.005,1.650] [0.935,1.703] [0.897,1.763] 0.658  0.422  0.667 -0.850 -0.065 -0.850 -0.065 mcnish_lincoln   1.83  1.52  0.90  1.12
+
+Smallest detectable change of the RMSE ratio (power 80 %, two-sided 5 %), main variant (mode_sum, alpha 1000), per 'where'. With fewer than about 10 blocks (nblocks in the CSV) the bootstrap se is itself uncertain and too small rather than too large: read the F10.7 values as lower bounds.
+  ssn   causal_expand  h= 1:   5.7 %
+  ssn   causal_expand  h= 6:   9.5 %
+  ssn   causal_expand  h=12:   8.7 %
+  ssn   causal_expand  h=24:  13.2 %
+  ssn   causal_fixed   h= 1:   8.1 %
+  ssn   causal_fixed   h= 6:  15.1 %
+  ssn   causal_fixed   h=12:  17.8 %
+  ssn   causal_fixed   h=24:  19.9 %
+  ssn   global         h= 1:   6.7 %
+  ssn   global         h= 6:  11.4 %
+  ssn   global         h=12:   8.4 %
+  ssn   global         h=24:  17.3 %
+  ssn   separate       h= 1:  13.2 %
+  ssn   separate       h= 6:  75.1 %
+  ssn   separate       h=12:  15.4 %
+  ssn   separate       h=24:  21.0 %
+
+Reference forecasts: pooled test RMSE (baselines.py, all causal)
+  ssn   h= 1: persistence  26.45  climatology  43.34  mcnish_lincoln  26.13  analog  25.85  mcnish_lincoln_1949  26.34
+  ssn   h= 6: persistence  38.87  climatology  44.19  mcnish_lincoln  34.05  analog  32.41  mcnish_lincoln_1949  33.90
+  ssn   h=12: persistence  50.00  climatology  44.86  mcnish_lincoln  35.75  analog  36.58  mcnish_lincoln_1949  35.83
+  ssn   h=24: persistence  76.31  climatology  46.68  mcnish_lincoln  42.66  analog  46.81  mcnish_lincoln_1949  44.24

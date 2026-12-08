@@ -1,0 +1,74 @@
+% Fig. 4 (fig:regimes): what each decomposition regime sees. Schematic, not to scale.
+% Compiled and checked by scripts/figures_v2.py (fig_regimes): the four numbers given to the change macro must equal
+% results/decomp_diag.txt lines 4-7, and the colours must be those of scripts/figstyle.py.
+% standalone.cls is not installed here; the page is set to the figure size (12 cm x 6.5 cm) with geometry instead.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[paperwidth=12cm,paperheight=6.5cm,margin=0cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{222222}
+\definecolor{rglobal}{HTML}{D55E00}
+\definecolor{rseparate}{HTML}{E69F00}
+\definecolor{rfixed}{HTML}{56B4E9}
+\definecolor{rexpand}{HTML}{0072B2}
+\definecolor{train}{HTML}{D4D4D4}
+\definecolor{val}{HTML}{8E8E8E}
+\newcommand{\change}[1]{#1}
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7}{8.4}\selectfont,text=ink,line cap=butt]
+  \useasboundingbox (0,0) rectangle (12,6.5);
+  % horizontal positions: start of record, (break), validation, test, origin t, target, end of test
+  \def\xa{3.75} \def\xv{4.95} \def\xt{8.20} \def\xo{8.65} \def\xh{8.95} \def\xe{10.10}
+  \def\xs{5.95}  % start of the separate test block: 156 months before the test cycle
+  \def\xf{6.75}  % start of the fixed causal window: 132 months before t
+  % ---- time line with the three blocks
+  \fill[train] (\xa,5.38) rectangle (\xv,5.68);
+  \fill[val]   (\xv,5.38) rectangle (\xt,5.68);
+  \fill[ink]   (\xt,5.38) rectangle (\xe,5.68);
+  \fill[white] (4.20,5.32) -- (4.32,5.74) -- (4.44,5.74) -- (4.32,5.32) -- cycle;   % break in the training block
+  \node[anchor=south] at (4.35,5.70) {training};
+  \node[anchor=south] at (6.57,5.70) {validation};
+  \node[anchor=south] at (9.15,5.70) {test};
+  % origin and target
+  \draw[ink,line width=0.6pt] (\xo,0.95) -- (\xo,5.30);
+  \node[anchor=north east,inner sep=1.5pt] at (\xo,5.33) {origin $t$};
+  \draw[white,line width=0.8pt] (\xo,5.38) -- (\xo,5.68);
+  \draw[white,line width=0.8pt,densely dotted] (\xh,5.38) -- (\xh,5.68);
+  \node[anchor=north west,inner sep=1.5pt] at (\xh,5.33) {$t+h$};
+  \draw[ink,line width=0.4pt,densely dotted] (\xh,5.05) -- (\xh,5.38);
+  % ---- global
+  \node[anchor=east] at (3.62,4.35) {global};
+  \fill[rglobal] (\xa,4.20) rectangle (\xo,4.50);
+  \fill[rglobal!35] (\xo,4.20) rectangle (\xe,4.50);
+  \fill[pattern=north east lines,pattern color=rglobal] (\xo,4.20) rectangle (\xe,4.50);
+  % ---- separate blocks: fitting block, test block
+  \node[anchor=east] at (3.62,3.20) {separate blocks};
+  \fill[rseparate] (\xa,3.33) rectangle (\xt,3.57);
+  \fill[rseparate] (\xs,2.83) rectangle (\xo,3.07);
+  \fill[rseparate!35] (\xo,2.83) rectangle (\xe,3.07);
+  \fill[pattern=north east lines,pattern color=rseparate!70!black] (\xo,2.83) rectangle (\xe,3.07);
+  % ---- causal, fixed window
+  \node[anchor=east] at (3.62,2.05) {causal, fixed window};
+  \fill[rfixed] (\xf,1.90) rectangle (\xo,2.20);
+  % ---- causal, expanding window
+  \node[anchor=east] at (3.62,1.25) {causal, expanding window};
+  \fill[rexpand] (\xa,1.10) rectangle (\xo,1.40);
+  % breaks in the long bars, aligned with the break of the time line
+  \foreach \y in {4.20,3.33,1.10} {\fill[white] (4.20,\y-0.04) -- (4.32,\y+0.34) -- (4.44,\y+0.34) -- (4.32,\y-0.04) -- cycle;}
+  % ---- future-replacement test
+  \node[anchor=south,align=center] at (11.08,4.72) {largest feature\\change, future\\replaced};
+  \node at (11.08,4.35) {\change{36.53}};
+  \node at (11.08,2.95) {\change{42.55}};
+  \node at (11.08,2.05) {\change{0}};
+  \node at (11.08,1.25) {\change{0}};
+  % ---- key of the hatching
+  \fill[ink!25] (\xa,0.28) rectangle (4.35,0.52);
+  \fill[pattern=north east lines,pattern color=ink!70] (\xa,0.28) rectangle (4.35,0.52);
+  \node[anchor=west] at (4.47,0.40) {samples after the origin};
+\end{tikzpicture}
+\end{document}

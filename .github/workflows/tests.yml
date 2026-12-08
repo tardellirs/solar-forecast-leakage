@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - name: Download data and verify the analysed window
+        # a provider revision of past values is reported, not treated as a failure of the code
+        run: python -I scripts/get_data.py || echo "::warning::input data differ from the paper's snapshot"
+      - run: python -I -m pytest -q tests

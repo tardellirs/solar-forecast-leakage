@@ -1,0 +1,68 @@
+# Reproduce the results of the paper. Run `python3 -I scripts/get_data.py` first.
+# Heavy steps (nets-lead, decomp, nets-decomp) are meant for a many-core machine; set WORKERS accordingly.
+PY      ?= python3 -I
+FIGPY   ?= $(PY)
+WORKERS ?= 6
+
+.PHONY: all test data lead checks figures decomp nets-lead nets-decomp sensitivity clean-figures
+
+all: test lead checks figures
+
+data:
+	$(PY) scripts/get_data.py
+
+test:
+	$(PY) -m pytest -q tests
+
+# effective lead (Sect. 3.1) and operational references (Sect. 3.3); lead_refs and swpc_ref read results/lead_nets.*
+lead:
+	$(PY) scripts/lead_curve.py
+	$(PY) scripts/lead_curve_f107.py > results/lead_curve_f107.txt
+	$(PY) scripts/lead_refs.py > results/lead_refs.txt
+	$(PY) scripts/swpc_ref.py > results/swpc_ref.txt
+	$(PY) scripts/swpc_intervals.py > results/swpc_intervals.txt
+
+nets-lead:
+	$(PY) scripts/lead_nets.py --workers $(WORKERS)
+
+# decomposition matrix, linear models (Sect. 3.2); writes results/decomp_* and results/decomp_pred/
+decomp:
+	$(PY) scripts/decomp_matrix.py --workers $(WORKERS) --extras
+	$(PY) scripts/decomp_summary.py results/decomp_records.csv.gz > results/decomp_summary.txt
+	$(PY) scripts/inference.py results/decomp_pred > results/decomp_inference.txt
+
+# decomposition matrix, networks; resumable (re-run the same command after an interruption)
+nets-decomp:
+	$(PY) scripts/decomp_nets.py --workers $(WORKERS) --out results/decomp_nets
+	for m in LSTM DLinear; do \
+	  $(PY) scripts/inference.py results/decomp_nets_pred/$$m --out results/decomp_nets_$$m > results/decomp_nets_$${m}_inference.txt; \
+	  $(PY) scripts/inference.py results/decomp_nets_pred/$$m --base results/decomp_pred --out results/decomp_nets_$${m}_vs_ridge \
+	    > results/decomp_nets_$${m}_vs_ridge_inference.txt; done
+
+# mechanism and exploratory checks (D16, D18); jeon_metrics needs results/decomp_pred/
+checks:
+	$(PY) scripts/filter_weights.py
+	$(PY) scripts/closing_checks.py > results/closing_checks.txt
+	$(PY) scripts/jeon_metrics.py > results/jeon_metrics.txt
+	{ for a in 1000 5000; do echo "=== separate_block_spectra.py $$a"; $(PY) scripts/separate_block_spectra.py $$a; \
+	    echo "=== separate_block_counterfactual.py $$a 12"; $(PY) scripts/separate_block_counterfactual.py $$a 12; done; \
+	  echo "=== separate_block_f107.py 1000"; $(PY) scripts/separate_block_f107.py 1000; } > results/separate_block_check.txt
+
+figures:
+	$(FIGPY) scripts/fig_modes_data.py
+	$(FIGPY) scripts/figures_v2.py
+	$(FIGPY) scripts/social_card.py
+
+# protocol sensitivity analyses (D20): sunspot record from 1849, adjusted F10.7 (decomposition: about 45 min on 7 cores)
+sensitivity:
+	SOLAR_SENS=ssn1849 $(PY) scripts/lead_curve.py
+	SOLAR_SENS=f107adj $(PY) scripts/lead_curve_f107.py > results/lead_curve_f107_adj.txt
+	SOLAR_SENS=ssn1849 $(PY) scripts/closing_checks.py --only-ar > results/closing_checks_ssn1849.txt
+	for s in ssn1849:ssn f107adj:f107; do n=$${s%%:*}; o=$${s##*:}; \
+	  SOLAR_SENS=$$n $(PY) scripts/decomp_matrix.py --workers $(WORKERS) --only $$o --out results/decomp_$$n --cache cache_sens_$$n; \
+	  SOLAR_SENS=$$n $(PY) scripts/decomp_summary.py results/decomp_$${n}_records.csv.gz > results/decomp_$${n}_summary.txt; \
+	  SOLAR_SENS=$$n $(PY) scripts/inference.py results/decomp_$${n}_pred --out results/decomp_$$n > results/decomp_$${n}_inference.txt; done
+	# number of VMD modes (D22): ridge matrix for the sunspot number with K = 8 (about 40 min on 7 cores)
+	SOLAR_K=8 $(PY) scripts/decomp_matrix.py --workers $(WORKERS) --only ssn --out results/decomp_k8 --cache cache_k8
+	SOLAR_K=8 $(PY) scripts/decomp_summary.py results/decomp_k8_records.csv.gz > results/decomp_k8_summary.txt
+	SOLAR_K=8 $(PY) scripts/inference.py results/decomp_k8_pred --out results/decomp_k8 > results/decomp_k8_inference.txt

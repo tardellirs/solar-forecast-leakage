@@ -1,0 +1,7 @@
+White noise, VMD (K=4, alpha=1000) on the whole series; test RMSE (ideal honest value: 1.00)
+   lags   lead 1   lead 6  lead 12
+      1    0.774    0.933    0.985
+      6    0.151    0.283    0.911
+     12    0.011    0.084    0.356
+     24    0.000    0.017    0.050
+    132    0.000    0.007    0.033

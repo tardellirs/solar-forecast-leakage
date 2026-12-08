@@ -1,0 +1,122 @@
+==========================================================================================
+1) SUNSPOT NUMBER: chronological 80/20 split, ONE step ahead (ASSUMPTION: horizon not stated)
+
+Yearly  (n=323, test from 1958-07-01)
+  Ensemble paper: RMSE 19.32 MAE 15.41 R2 0.906
+  persistence                                  RMSE  39.858  MAE  30.515  R2  0.6607
+  linear AR(11)                                RMSE  23.350  MAE  19.304  R2  0.8836
+
+13-month smoothed  (n=3282, test from 1968-04-01)
+  Ensemble paper: RMSE  6.37 MAE  2.58 R2 0.990
+  persistence                                  RMSE   3.791  MAE   2.868  R2  0.9966
+  linear AR(24)                                RMSE   1.155  MAE   0.852  R2  0.9997
+
+Monthly mean  (n=3289, test from 1968-04-01)
+  Ensemble paper: RMSE 22.77 MAE 16.67 R2 0.890
+  persistence                                  RMSE  24.836  MAE  17.880  R2  0.8702
+  linear AR(24)                                RMSE  22.353  MAE  16.473  R2  0.8948
+
+Daily  (n=75049, test from 1982-05-27)
+  Ensemble paper: RMSE 15.07 MAE 10.99 R2 0.955
+  persistence                                  RMSE  14.802  MAE  10.165  R2  0.9570
+  linear AR(27)                                RMSE  14.435  MAE  10.231  R2  0.9591
+
+==========================================================================================
+2) CENTRED SMOOTHING: same target (13-month smoothed SSN), same linear model, 24 lags
+
+  horizon 1 month(s), 657 common test months
+  LEAKY: smoothed inputs up to t               RMSE   1.155  MAE   0.853  R2  0.9997
+  causal: smoothed inputs up to t-6            RMSE  11.589  MAE   8.936  R2  0.9684
+  causal: raw monthly inputs up to t           RMSE  10.815  MAE   8.182  R2  0.9725
+
+  horizon 6 month(s), 657 common test months
+  LEAKY: smoothed inputs up to t               RMSE   9.773  MAE   7.470  R2  0.9775
+  causal: smoothed inputs up to t-6            RMSE  21.461  MAE  16.974  R2  0.8916
+  causal: raw monthly inputs up to t           RMSE  21.385  MAE  16.688  R2  0.8923
+
+  horizon 12 month(s), 657 common test months
+  LEAKY: smoothed inputs up to t               RMSE  21.461  MAE  16.974  R2  0.8916
+  causal: smoothed inputs up to t-6            RMSE  30.189  MAE  23.788  R2  0.7854
+  causal: raw monthly inputs up to t           RMSE  30.407  MAE  23.897  R2  0.7823
+
+==========================================================================================
+3) F10.7: 1965-2021, 70/20/10; errors in units of the training std (ASSUMPTION)
+
+F10.7_OBS, test 2016-04-20 to 2021-12-31   (train std = 51.6 sfu)
+  lead  1 d   published VMD-SOBI-DLinear: RMSE 0.489 MAE 0.275
+  persistence, at lead 1                       RMSE   0.060  MAE   0.030  R2  0.9013
+  linear AR(96), at lead 1                     RMSE   0.058  MAE   0.031  R2  0.9075
+  lead  7 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.323
+  persistence, at lead 7                       RMSE   0.169  MAE   0.095  R2  0.2047
+  linear AR(96), at lead 7                     RMSE   0.141  MAE   0.091  R2  0.4469
+  lead 18 d   published VMD-SOBI-DLinear: RMSE 0.524 MAE 0.339
+  persistence, at lead 18                      RMSE   0.190  MAE   0.112  R2 -0.0082
+  linear AR(96), at lead 18                    RMSE   0.158  MAE   0.110  R2  0.3036
+  lead 27 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.375
+  persistence, at lead 27                      RMSE   0.180  MAE   0.103  R2  0.0962
+  linear AR(96), at lead 27                    RMSE   0.164  MAE   0.116  R2  0.2548
+  AR(96) averaged over leads 1..7 : RMSE 0.109  MAE 0.064
+  AR(96) averaged over leads 1..18: RMSE 0.139  MAE 0.090
+  AR(96) averaged over leads 1..27: RMSE 0.147  MAE 0.097
+
+F10.7_OBS, year 2022   (train std = 51.6 sfu)
+  lead  1 d   published VMD-SOBI-DLinear: RMSE 0.489 MAE 0.275
+  persistence, at lead 1                       RMSE   0.251  MAE   0.118  R2  0.6849
+  linear AR(96), at lead 1                     RMSE   0.232  MAE   0.111  R2  0.7304
+  lead  7 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.323
+  persistence, at lead 7                       RMSE   0.557  MAE   0.414  R2 -0.5493
+  linear AR(96), at lead 7                     RMSE   0.399  MAE   0.294  R2  0.2047
+  lead 18 d   published VMD-SOBI-DLinear: RMSE 0.524 MAE 0.339
+  persistence, at lead 18                      RMSE   0.627  MAE   0.494  R2 -0.9674
+  linear AR(96), at lead 18                    RMSE   0.418  MAE   0.315  R2  0.1285
+  lead 27 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.375
+  persistence, at lead 27                      RMSE   0.503  MAE   0.381  R2 -0.2648
+  linear AR(96), at lead 27                    RMSE   0.423  MAE   0.320  R2  0.1048
+  AR(96) averaged over leads 1..7 : RMSE 0.334  MAE 0.217
+  AR(96) averaged over leads 1..18: RMSE 0.386  MAE 0.277
+  AR(96) averaged over leads 1..27: RMSE 0.397  MAE 0.290
+
+F10.7_ADJ, test 2016-04-20 to 2021-12-31   (train std = 51.3 sfu)
+  lead  1 d   published VMD-SOBI-DLinear: RMSE 0.489 MAE 0.275
+  persistence, at lead 1                       RMSE   0.060  MAE   0.030  R2  0.9017
+  linear AR(96), at lead 1                     RMSE   0.058  MAE   0.031  R2  0.9083
+  lead  7 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.323
+  persistence, at lead 7                       RMSE   0.171  MAE   0.095  R2  0.2139
+  linear AR(96), at lead 7                     RMSE   0.142  MAE   0.092  R2  0.4592
+  lead 18 d   published VMD-SOBI-DLinear: RMSE 0.524 MAE 0.339
+  persistence, at lead 18                      RMSE   0.192  MAE   0.113  R2  0.0081
+  linear AR(96), at lead 18                    RMSE   0.158  MAE   0.109  R2  0.3264
+  lead 27 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.375
+  persistence, at lead 27                      RMSE   0.182  MAE   0.104  R2  0.1100
+  linear AR(96), at lead 27                    RMSE   0.163  MAE   0.115  R2  0.2837
+  AR(96) averaged over leads 1..7 : RMSE 0.109  MAE 0.065
+  AR(96) averaged over leads 1..18: RMSE 0.140  MAE 0.090
+  AR(96) averaged over leads 1..27: RMSE 0.147  MAE 0.097
+
+F10.7_ADJ, year 2022   (train std = 51.3 sfu)
+  lead  1 d   published VMD-SOBI-DLinear: RMSE 0.489 MAE 0.275
+  persistence, at lead 1                       RMSE   0.255  MAE   0.119  R2  0.6900
+  linear AR(96), at lead 1                     RMSE   0.236  MAE   0.111  R2  0.7346
+  lead  7 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.323
+  persistence, at lead 7                       RMSE   0.565  MAE   0.418  R2 -0.5223
+  linear AR(96), at lead 7                     RMSE   0.403  MAE   0.296  R2  0.2245
+  lead 18 d   published VMD-SOBI-DLinear: RMSE 0.524 MAE 0.339
+  persistence, at lead 18                      RMSE   0.638  MAE   0.499  R2 -0.9407
+  linear AR(96), at lead 18                    RMSE   0.423  MAE   0.317  R2  0.1461
+  lead 27 d   published VMD-SOBI-DLinear: RMSE 0.541 MAE 0.375
+  persistence, at lead 27                      RMSE   0.508  MAE   0.382  R2 -0.2308
+  linear AR(96), at lead 27                    RMSE   0.429  MAE   0.320  R2  0.1219
+  AR(96) averaged over leads 1..7 : RMSE 0.338  MAE 0.217
+  AR(96) averaged over leads 1..18: RMSE 0.391  MAE 0.278
+  AR(96) averaged over leads 1..27: RMSE 0.402  MAE 0.291
+
+==========================================================================================
+4) Conv1D-LSTM paper: monthly mean, one step ahead; ASSUMPTION: cycle limits Dec 2008 / Dec 2019
+  SC24 persistence (paper MAE 10.17)           RMSE  16.231  MAE  10.908  R2  0.8447
+  SC25 persistence (paper MAE 13.92)           RMSE  22.152  MAE  16.852  R2  0.8456
+  SC24 linear AR(12) (paper MAE 10.17)         RMSE  15.159  MAE  10.550  R2  0.8645
+  SC25 linear AR(12) (paper MAE 13.92)         RMSE  20.571  MAE  15.386  R2  0.8668
+  SC24 linear AR(24) (paper MAE 10.17)         RMSE  15.738  MAE  10.977  R2  0.8540
+  SC25 linear AR(24) (paper MAE 13.92)         RMSE  20.047  MAE  14.718  R2  0.8735
+  SC24 linear AR(132) (paper MAE 10.17)        RMSE  15.856  MAE  11.655  R2  0.8518
+  SC25 linear AR(132) (paper MAE 13.92)        RMSE  19.697  MAE  14.653  R2  0.8779

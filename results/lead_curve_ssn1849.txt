@@ -1,0 +1,51 @@
+Pooled test RMSE of the smoothed SSN, cycles 14-24 (rolling origin), record from 1849.
+AR-A = smoothed lags; its nominal 'h steps ahead' is h = L + 6.  AR-B = raw monthly lags.
+
+   L nominal h (A)  persistence  climatology         AR-A         AR-B
+  -6             0         0.00        34.71         0.00         0.03
+  -5             1         4.04        34.81         1.19         1.03
+  -4             2         7.85        34.91         3.11         2.84
+  -3             3        11.42        35.03         4.98         4.63
+  -2             4        14.85        35.15         6.77         6.38
+  -1             5        18.21        35.29         8.64         8.13
+   0             6        21.50        35.44        10.55         9.94
+   1             7        24.75        35.61        12.43        11.86
+   2             8        27.95        35.78        14.32        13.76
+   3             9        31.11        35.96        16.24        15.70
+   4            10        34.24        36.16        18.18        17.73
+   5            11        37.31        36.37        20.25        19.50
+   6            12        40.30        36.59        22.36        21.68
+   7            13        43.19        36.81        24.12        23.57
+   8            14        46.00        37.06        25.41        24.91
+   9            15        48.76        37.32        26.79        26.05
+  10            16        51.50        37.59        27.50        27.17
+  11            17        54.20        37.88        28.81        28.29
+  12            18        56.87        38.20        30.12        29.41
+  13            19        59.50        38.54        31.25        30.53
+  14            20        62.09        38.90        32.38        31.65
+  15            21        64.63        39.27        33.49        32.77
+  16            22        67.12        39.64        34.55        33.81
+  17            23        69.56        40.02        35.54        34.78
+  18            24        71.96        40.39        36.49        35.69
+  19            25        74.31        40.75        37.40        36.71
+  20            26        76.62        41.10        38.29        37.57
+  21            27        78.88        41.43        39.19        38.45
+  22            28        81.09        41.77        40.06        39.31
+  23            29        83.24        42.10        40.89        40.10
+  24            30        85.34        42.41        42.60        40.82
+
+Per-cycle paired comparison (11 cycles, two-sided Wilcoxon on per-cycle RMSE)
+  L= 1 AR-B vs persistence : AR-B better in 11/11 cycles, median ratio 0.514, p = 0.0010
+  L= 1 AR-B vs climatology : AR-B better in 11/11 cycles, median ratio 0.411, p = 0.0010
+  L= 1 AR-B vs AR-A        : AR-B better in 11/11 cycles, median ratio 0.943, p = 0.0010
+  L= 6 AR-B vs persistence : AR-B better in 11/11 cycles, median ratio 0.550, p = 0.0010
+  L= 6 AR-B vs climatology : AR-B better in  8/11 cycles, median ratio 0.829, p = 0.0420
+  L= 6 AR-B vs AR-A        : AR-B better in  8/11 cycles, median ratio 0.976, p = 0.0674
+  L=12 AR-B vs persistence : AR-B better in 11/11 cycles, median ratio 0.542, p = 0.0010
+  L=12 AR-B vs climatology : AR-B better in  7/11 cycles, median ratio 0.934, p = 0.3652
+  L=12 AR-B vs AR-A        : AR-B better in  9/11 cycles, median ratio 0.986, p = 0.0420
+  L=24 AR-B vs persistence : AR-B better in 11/11 cycles, median ratio 0.469, p = 0.0010
+  L=24 AR-B vs climatology : AR-B better in  5/11 cycles, median ratio 1.148, p = 0.5195
+  L=24 AR-B vs AR-A        : AR-B better in  8/11 cycles, median ratio 0.991, p = 0.1016
+
+AR lags chosen on validation: {'AR-A': [24, 48, 72, 132, 264], 'AR-B': [24, 48, 72, 132, 264]}

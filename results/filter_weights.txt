@@ -1,0 +1,12 @@
+alpha   200 mode 0: future share 0.355  zero-lag share 0.290  R2 1.0000
+alpha   200 mode 1: future share 0.336  zero-lag share 0.328  R2 1.0000
+alpha   200 mode 2: future share 0.337  zero-lag share 0.326  R2 1.0000
+alpha   200 mode 3: future share 0.363  zero-lag share 0.274  R2 0.9993
+alpha  1000 mode 0: future share 0.379  zero-lag share 0.242  R2 1.0000
+alpha  1000 mode 1: future share 0.370  zero-lag share 0.260  R2 1.0000
+alpha  1000 mode 2: future share 0.371  zero-lag share 0.259  R2 1.0000
+alpha  1000 mode 3: future share 0.390  zero-lag share 0.219  R2 0.9997
+alpha  5000 mode 0: future share 0.439  zero-lag share 0.122  R2 1.0000
+alpha  5000 mode 1: future share 0.426  zero-lag share 0.149  R2 1.0000
+alpha  5000 mode 2: future share 0.422  zero-lag share 0.156  R2 1.0000
+alpha  5000 mode 3: future share 0.424  zero-lag share 0.153  R2 1.0000

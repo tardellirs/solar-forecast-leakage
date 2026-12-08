@@ -1,0 +1,42 @@
+1. AR-B / AR-A, smoothed SSN at effective lead L: pooled RMSE ratio [95 % interval, 4000 resamples of the test cycles], mde80, median per-cycle ratio
+  L= 1: 0.982 [0.964, 1.002]  mde80  2.8 %  median 0.983  (13 cycles)
+  L= 6: 0.995 [0.984, 1.007]  mde80  1.6 %  median 0.991  (13 cycles)
+  L=12: 0.987 [0.956, 1.010]  mde80  4.1 %  median 0.993  (13 cycles)
+  L=24: 1.002 [0.991, 1.017]  mde80  1.8 %  median 0.999  (13 cycles)
+
+1b. The same on the full record, test cycles 14-24 only (compare closing_checks_ssn1849.txt)
+  L= 1: 0.981 [0.962, 1.004]  mde80  3.2 %  median 0.983  (11 cycles)
+  L= 6: 0.996 [0.985, 1.010]  mde80  1.8 %  median 0.994  (11 cycles)
+  L=12: 1.001 [0.991, 1.016]  mde80  1.8 %  median 0.993  (11 cycles)
+  L=24: 1.004 [0.992, 1.021]  mde80  2.1 %  median 0.999  (11 cycles)
+
+2. Smallest detectable change of the pooled RMSE ratio (power 80 %, two-sided 5 %), cycle resampling; ratio [95 % interval] mde80
+  model / reference                                        L=1                          L=6                         L=12                         L=24
+  AR-B / mcnish_lincoln_1949       0.874 [0.806,0.950] 12.4%  1.067 [0.976,1.171] 14.1%  1.073 [0.964,1.216] 18.2%  0.991 [0.901,1.104] 15.6%
+  LSTM-B / mcnish_lincoln_1949     0.872 [0.776,0.958] 16.3%  0.987 [0.893,1.073] 13.8%  1.019 [0.910,1.136] 16.9%  1.064 [0.874,1.288] 32.5%
+  DLinear-B / mcnish_lincoln_1949  0.861 [0.799,0.926] 11.2%  1.048 [0.951,1.151] 14.7%  1.090 [0.967,1.246] 20.3%  0.992 [0.909,1.097] 14.4%
+  AR-A / mcnish_lincoln_1949       0.891 [0.823,0.957] 11.4%  1.073 [0.975,1.180] 14.3%  1.087 [0.969,1.240] 19.1%  0.989 [0.894,1.103] 16.0%
+  LSTM-A / mcnish_lincoln_1949     0.997 [0.900,1.097] 15.3%  1.120 [1.027,1.210] 12.5%  1.128 [0.982,1.303] 22.0%  1.066 [0.924,1.244] 24.2%
+  DLinear-A / mcnish_lincoln_1949  0.964 [0.896,1.022]  9.8%  1.178 [1.060,1.305] 15.8%  1.154 [1.027,1.315] 19.1%  1.018 [0.931,1.116] 14.0%
+  LSTM-B / AR-B                    0.998 [0.879,1.110] 18.3%  0.925 [0.819,1.037] 18.5%  0.949 [0.832,1.056] 18.4%  1.074 [0.907,1.243] 25.5%
+  DLinear-B / AR-B                 0.985 [0.966,1.001]  2.6%  0.982 [0.959,1.003]  3.3%  1.015 [0.973,1.056]  5.9%  1.001 [0.975,1.034]  4.4%
+  LSTM-A / AR-A                    1.119 [1.011,1.230] 15.1%  1.044 [0.934,1.152] 16.3%  1.037 [0.897,1.166] 20.4%  1.078 [0.944,1.221] 20.6%
+  DLinear-A / AR-A                 1.082 [1.054,1.108]  3.6%  1.098 [1.029,1.193] 11.6%  1.062 [1.017,1.121]  7.3%  1.030 [0.984,1.094]  8.2%
+
+3. Networks of the effective-lead experiment, trained on the training block only: pooled test RMSE of the configuration chosen on validation and of the best configuration on the test cycles
+  DLinear  A  L= 1: chosen  12.65  best on test  12.15  ( 4.0 % lower)
+  DLinear  A  L= 6: chosen  23.33  best on test  21.40  ( 8.3 % lower)
+  DLinear  A  L=12: chosen  30.29  best on test  27.92  ( 7.9 % lower)
+  DLinear  A  L=24: chosen  38.66  best on test  35.77  ( 7.5 % lower)
+  DLinear  B  L= 1: chosen  11.28  best on test  10.92  ( 3.2 % lower)
+  DLinear  B  L= 6: chosen  20.83  best on test  20.36  ( 2.3 % lower)
+  DLinear  B  L=12: chosen  28.14  best on test  27.10  ( 3.7 % lower)
+  DLinear  B  L=24: chosen  37.13  best on test  35.25  ( 5.0 % lower)
+  LSTM     A  L= 1: chosen  12.58  best on test  12.11  ( 3.8 % lower)
+  LSTM     A  L= 6: chosen  20.89  best on test  19.21  ( 8.1 % lower)
+  LSTM     A  L=12: chosen  27.60  best on test  24.57  (11.0 % lower)
+  LSTM     A  L=24: chosen  37.54  best on test  34.36  ( 8.5 % lower)
+  LSTM     B  L= 1: chosen  10.72  best on test   9.95  ( 7.2 % lower)
+  LSTM     B  L= 6: chosen  19.26  best on test  17.57  ( 8.8 % lower)
+  LSTM     B  L=12: chosen  25.99  best on test  22.61  (13.0 % lower)
+  LSTM     B  L=24: chosen  39.66  best on test  30.76  (22.4 % lower)

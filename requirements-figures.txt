@@ -1,0 +1,5 @@
+# figures (matplotlib 3.11.2)
+-r requirements.txt
+matplotlib>=3.11
+# the figures are typeset by pdflatex through matplotlib's pgf backend (Latin Modern, as in the paper):
+# a LaTeX install with lmodern is needed, and pdftoppm (poppler) for the PNG previews
