@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt)
 [![Protocol: SHA-256](https://img.shields.io/badge/protocol-SHA--256%20%2B%20deviation%20log-informational.svg)](docs/protocolo.md)
+[![Protocol DOI](https://img.shields.io/badge/protocol%20DOI-10.5281%2Fzenodo.24974241-blue.svg)](https://doi.org/10.5281/zenodo.24974241)
 
 ![Centred smoothing shifts the effective lead of a 12-month sunspot forecast by six months](figures/social_card.png)
 
@@ -106,7 +107,8 @@ Large intermediate outputs are not in this repository: the per-task records of t
 ## Protocol and deviations
 
 The analysis plan was written and hashed before the final runs: `docs/protocolo.md` (verify with
-`cd docs && shasum -a 256 -c protocolo.sha256`). It is not a preregistration. Every later change, including the
+`cd docs && shasum -a 256 -c protocolo.sha256`) and deposited with its deviation log on Zenodo on 8 December 2026,
+before the reserve was evaluated: [doi:10.5281/zenodo.24974241](https://doi.org/10.5281/zenodo.24974241). It is not a preregistration. Every later change, including the
 ten decided after test results had been seen, is logged with its reason in `docs/desvios.md` (D1–D23). Both
 documents are in Portuguese; the paper's Methods section gives them in English. Scripts named `pilot_*`, `deep_leak.py`, `vmd_leak.py`,
 `vmd_noise_control.py`, `ar_lag_check.py` and `bootstrap.py` belong to the pilot study that preceded the protocol;
