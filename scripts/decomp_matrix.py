@@ -57,10 +57,15 @@ sys.path.insert(0, str(ROOT / "scripts"))  # -I drops the script directory
 import vmd_core  # noqa: E402
 from lead_curve import MINIMA  # noqa: E402  official SILSO minima (imports scipy, reads the SSN files)
 from vmd_core import vmd  # noqa: E402
+import decomp_alt  # noqa: E402  (MODWT, CEEMDAN; D23)
 
 K = int(os.environ.get("SOLAR_K", "4"))  # number of VMD modes; SOLAR_K=8 is the sensitivity run (D22)
-ALPHAS = (200.0, 1000.0, 5000.0)
-CONTROL_ALPHA = 1000.0
+# decomposition method (D23): vmd (default), or modwt / ceemdan from decomp_alt.py, both with four components;
+# they have no bandwidth penalty, so a single placeholder alpha 0 labels their cells
+METHOD = os.environ.get("SOLAR_METHOD", "vmd")
+assert METHOD in ("vmd", "modwt", "ceemdan") and (METHOD == "vmd" or K == 4)
+ALPHAS = (200.0, 1000.0, 5000.0) if METHOD == "vmd" else (0.0,)
+CONTROL_ALPHA = 1000.0 if METHOD == "vmd" else 0.0
 LAMBDAS = (1e-6, 1e-4, 1e-2, 1.0, 100.0)  # multiplied by the number of training rows
 PRECISIONS = ("float64", "float32")
 USES = ("mode_sum", "modes_plus_raw", "all_modes_direct")
@@ -162,6 +167,7 @@ def crc(x):
 
 def cache_path(cache_dir, name, kind, alpha):
     tag = "" if vmd_core.N_ITER == 500 else f"_n{vmd_core.N_ITER}"  # R7
+    tag += "" if METHOD == "vmd" else f"_{METHOD}"
     return cache_dir / f"{name}_{kind}_a{int(alpha)}{tag}.npz"
 
 
@@ -185,10 +191,17 @@ def even_tail(x):
     return x[1:] if len(x) % 2 else x
 
 
+def decomp(seg, alpha):
+    """(modes, iterations, converged); the alternatives are not iterative: reported as 1 iteration, converged."""
+    if METHOD == "vmd":
+        return vmd(seg, alpha, K=K)
+    return decomp_alt.decompose(seg, METHOD), 1, True
+
+
 def decompose_block(x, lo, hi, alpha):
     """Modes of x[lo:hi] placed on the global time axis; NaN where not computed."""
     seg = even_tail(x[lo:hi])
-    u, n, conv = vmd(seg, alpha, K=K)
+    u, n, conv = decomp(seg, alpha)
     out = np.full((K, len(x)), np.nan)
     out[:, hi - len(seg):hi] = u
     return out, n, conv
@@ -202,7 +215,7 @@ def causal_chunk(args):
         lo = 0 if window is None else t - window + 1
         if lo < 0 or (window is None and t + 1 < min_len):
             continue
-        u, n, _ = vmd(even_tail(x[lo:t + 1]), alpha, K=K)
+        u, n, _ = decomp(even_tail(x[lo:t + 1]), alpha)
         feats[i], iters[i] = u[:, -pmax:], n
     return ts, feats, iters
 
@@ -261,7 +274,11 @@ def ridge_fit(X, y, dtype):
     sd[sd == 0] = 1
     A = ((X - mu) / sd).astype(dtype)
     ym = y.mean()
-    U, s, Vt = np.linalg.svd(A, full_matrices=False)
+    try:
+        U, s, Vt = np.linalg.svd(A, full_matrices=False)
+    except np.linalg.LinAlgError:  # R10: gesdd can fail on exactly collinear features (MODWT parts sum to the
+        import scipy.linalg        # series, so modes + raw lags are collinear); the slower gesvd driver does not
+        U, s, Vt = scipy.linalg.svd(A, full_matrices=False, lapack_driver="gesvd")
     utb = U.T @ (y - ym).astype(dtype)
     coefs = [Vt.T @ (s / (s**2 + lam * len(A)) * utb) for lam in LAMBDAS]
     return mu, sd, ym, coefs

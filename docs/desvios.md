@@ -202,3 +202,9 @@ Todas estão em `scripts/baselines.py` e são causais: mudar os dados depois da 
 
 - **Como rodou:** `SOLAR_K=8 scripts/decomp_matrix.py --only ssn` (ridge, SSN, todos os α, regimes e usos), cache próprio `cache_k8`, saídas `results/decomp_k8_*`.
 - **Momento:** pedida pelo parecer, depois de ver os resultados de teste. É análise de sensibilidade; não substitui K = 4.
+
+### D23. Sensibilidade ao método de decomposição (MODWT e CEEMDAN)
+
+- **Como rodou:** `SOLAR_METHOD=modwt` e `SOLAR_METHOD=ceemdan` em `scripts/decomp_matrix.py --only ssn` (ridge, SSN, todos os regimes e usos), com as decomposições em `scripts/decomp_alt.py`. MODWT: ondaleta LA(8), J = 3, análise de multirresolução (S3, D3, D2, D1), fronteira circular, conferida contra a PyWavelets (diferença < 1e-13). CEEMDAN: PyEMD (EMD-signal 1.10), 50 realizações, ε = 0,005, semente fixa, três IMFs mais o restante. Os dois somam exatamente a série e têm quatro componentes, como o VMD com K = 4. Sem parâmetro de banda: as células levam α = 0 como rótulo.
+- **Ajuste numérico (R10):** com componentes que somam a série, "modos + bruto" fica exatamente colinear e a SVD padrão (gesdd) falhou em uma tarefa; o ajuste passa a usar o driver gesvd só quando a SVD padrão falha. Não altera nenhum resultado anterior (a falha nunca ocorreu com VMD).
+- **Momento:** pedida pelos dois pareceres independentes, depois de ver os resultados de teste. É análise de sensibilidade; o VMD continua sendo o método principal.

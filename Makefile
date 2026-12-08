@@ -66,3 +66,8 @@ sensitivity:
 	SOLAR_K=8 $(PY) scripts/decomp_matrix.py --workers $(WORKERS) --only ssn --out results/decomp_k8 --cache cache_k8
 	SOLAR_K=8 $(PY) scripts/decomp_summary.py results/decomp_k8_records.csv.gz > results/decomp_k8_summary.txt
 	SOLAR_K=8 $(PY) scripts/inference.py results/decomp_k8_pred --out results/decomp_k8 > results/decomp_k8_inference.txt
+	# decomposition method (D23): MODWT and CEEMDAN in place of VMD (CEEMDAN needs requirements-alt.txt; about 15 min)
+	for m in modwt ceemdan; do \
+	  SOLAR_METHOD=$$m $(PY) scripts/decomp_matrix.py --workers $(WORKERS) --only ssn --out results/decomp_$$m --cache cache_alt; \
+	  SOLAR_METHOD=$$m $(PY) scripts/decomp_summary.py results/decomp_$${m}_records.csv.gz > results/decomp_$${m}_summary.txt; \
+	  SOLAR_METHOD=$$m $(PY) scripts/inference.py results/decomp_$${m}_pred --out results/decomp_$$m > results/decomp_$${m}_inference.txt; done

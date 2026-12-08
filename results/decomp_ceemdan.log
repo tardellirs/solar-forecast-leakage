@@ -1,0 +1,21 @@
+options: {'workers': 6, 'quick': False, 'out': 'results/decomp_ceemdan', 'first': 'common', 'extras': False, 'niter': 500, 'only': ['ssn'], 'cache': 'cache_alt'}
+[    87s] cache ssn causal_fixed a=0: 3157 decompositions, 0 hit the iteration limit
+[   636s] cache ssn causal_expand a=0: 3025 decompositions, 0 hit the iteration limit
+[   636s] 65 fitting tasks
+[   736s] 50/65 tasks (0 failed)
+[   743s] 65/65 tasks (0 failed)
+AR(1) control phi = 0.9182; theoretical h-step RMSE sd*sqrt(1 - phi^2h): h=1: 26.82, h=6: 54.20, h=12: 63.20, h=24: 67.15
+
+Future sensitivity (SSN, alpha 1000, cycle 20, origin + 24 months):
+  global                   max |change in features| = 3.488e+01
+  separate (test block)    max |change in features| = 3.606e+01
+  causal_fixed             max |change in features| = 0.000e+00
+  causal_expand            max |change in features| = 0.000e+00
+
+Global VMD as a two-sided filter (white noise, n = 3288, offsets -60..+60):
+  alpha      0: mode0: future 0.44 (R2 0.7435)  mode1: future 0.41 (R2 0.6136)  mode2: future 0.33 (R2 0.5717)  mode3: future 0.18 (R2 0.8527)
+
+Convergence of causal decompositions (series, where, alpha, count, hit limit):
+  ('ssn', 'causal_fixed', 0.0, 3157, 0)
+  ('ssn', 'causal_expand', 0.0, 3025, 0)
+done in 750s, 0 failed tasks

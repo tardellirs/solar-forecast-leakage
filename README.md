@@ -31,7 +31,8 @@ flux actually measures:
   one month after the last observation.
 - **Decomposing the whole series leaks the future.** A VMD that sees the test period cuts the one-month error to about
   a tenth, and does the same on surrogate series with no solar physics in them. Decomposed causally, VMD changes the
-  error by a few per cent at most.
+  error by a few per cent at most. A wavelet transform (MODWT) and CEEMDAN give the same picture, with apparent
+  gains of very different sizes.
 - **Thirteen cycles resolve less than it seems.** With equal information dates, the data-driven models beat a
   re-implemented McNish–Lincoln forecast only one month ahead; intervals and minimum detectable effects are reported
   for every comparison.
@@ -44,7 +45,7 @@ flux actually measures:
 ## Repository layout
 
 ```
-docs/        protocol (protocolo.md, SHA-256 in protocolo.sha256) and the log of deviations D1–D22 (Portuguese)
+docs/        protocol (protocolo.md, SHA-256 in protocolo.sha256) and the log of deviations D1–D23 (Portuguese)
 scripts/     every analysis, one script per step (see "Pipeline")
 results/     text and CSV outputs that every number in the paper is taken from
 figures/     v2/: the paper's figures (PDF and PNG) by scripts/figures_v2.py; social_card.png by scripts/social_card.py
@@ -92,7 +93,7 @@ Data are © their providers and are used under their terms; please cite them as 
 | Decomposition, linear models | `decomp` | `decomp_matrix.py`, `decomp_summary.py`, `inference.py` | `decomp_*`, `decomp_inference.*` | ~30 min on 180 vCPU |
 | Decomposition, networks | `nets-decomp` | `decomp_nets.py` (resumable), `inference.py` | `decomp_nets*` | ~550 CPU-hours |
 | Mechanism and checks | `checks` | `filter_weights.py`, `jeon_metrics.py`, `separate_block_*.py` | `filter_weights.*`, `jeon_metrics.txt`, `separate_block_check.txt` | minutes |
-| Sensitivity analyses (D20, D22) | `sensitivity` | same scripts with `SOLAR_SENS=ssn1849` or `f107adj`; `SOLAR_K=8` for eight VMD modes | `*_ssn1849*`, `*_f107adj*`, `lead_curve_f107_adj.*`, `decomp_k8_*` | ~1.5 h on 7 cores |
+| Sensitivity analyses (D20, D22, D23) | `sensitivity` | same scripts with `SOLAR_SENS=ssn1849` or `f107adj`; `SOLAR_K=8` for eight VMD modes; `SOLAR_METHOD=modwt` or `ceemdan` (`decomp_alt.py`, `requirements-alt.txt`) | `*_ssn1849*`, `*_f107adj*`, `lead_curve_f107_adj.*`, `decomp_k8_*`, `decomp_modwt_*`, `decomp_ceemdan_*` | ~2 h on 7 cores |
 | Figures | `figures` | `fig_modes_data.py`, `figures_v2.py` (style in `figstyle.py`), `social_card.py` | `results/fig_modes.npz`, `figures/v2/`, `social_card.png` | ~1 min |
 
 The network steps ran on a 180-vCPU cloud machine (Python 3.12.3, numpy 2.5.5, scipy 1.18.1, torch 2.15.0+cpu);
@@ -106,13 +107,15 @@ Large intermediate outputs are not in this repository: the per-task records of t
 
 The analysis plan was written and hashed before the final runs: `docs/protocolo.md` (verify with
 `cd docs && shasum -a 256 -c protocolo.sha256`). It is not a preregistration. Every later change, including the
-nine decided after test results had been seen, is logged with its reason in `docs/desvios.md` (D1–D22). Both
+ten decided after test results had been seen, is logged with its reason in `docs/desvios.md` (D1–D23). Both
 documents are in Portuguese; the paper's Methods section gives them in English. Scripts named `pilot_*`, `deep_leak.py`, `vmd_leak.py`,
 `vmd_noise_control.py`, `ar_lag_check.py` and `bootstrap.py` belong to the pilot study that preceded the protocol;
 as declared in the protocol (Section 2), the pilot touched the 2023+ segment once.
 
 ## Implementation notes
 
+- **Other decompositions.** `scripts/decomp_alt.py`: MODWT multiresolution analysis (LA(8), three levels; checked
+  against PyWavelets) and CEEMDAN (PyEMD, fixed seed), four additive components each, like VMD with K = 4.
 - **VMD.** `scripts/vmd_core.py` is a memory-light port of vmdpy 0.2 (Carvalho et al. 2020, MIT License), after
   Dragomiretskiy and Zosso (2014). It has the same arithmetic, drops the *oldest* sample of an odd-length input (vmdpy
   drops the newest, which in a causal window is the forecast origin) and sorts modes by centre frequency.

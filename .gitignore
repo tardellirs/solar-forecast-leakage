@@ -11,6 +11,7 @@ cache_v2/
 cache_quick_v2/
 cache_sens_*/
 cache_k8/
+cache_alt/
 results/decomp_*_pred/
 # environments and tooling
 .venv*/

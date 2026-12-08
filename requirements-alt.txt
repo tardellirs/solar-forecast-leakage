@@ -1,0 +1,3 @@
+# CEEMDAN for the method-sensitivity run (D23); the run used EMD-signal 1.10.16 (package PyEMD)
+-r requirements.txt
+EMD-signal>=1.10
