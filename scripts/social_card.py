@@ -104,7 +104,7 @@ def main():
     px = lambda x, y: (x / W, y / H)  # noqa: E731
 
     # ---------------------------------------------------------------- left column: title and findings
-    fig.text(*px(56, 578), "SOLAR PHYSICS   ·   OPEN PROTOCOL, CODE AND DATA", fontsize=12, color=SKY,
+    fig.text(*px(56, 578), "SOLAR ACTIVITY FORECASTING   ·   OPEN PROTOCOL, CODE AND DATA", fontsize=12, color=SKY,
              weight="bold", va="center")
     fig.text(*px(54, 552), "Effective lead time and\ndecomposition leakage in\ndata-driven solar forecasts",
              fontsize=31, color=INK, weight="bold", va="top", linespacing=0.98)

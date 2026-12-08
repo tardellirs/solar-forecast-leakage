@@ -9,7 +9,7 @@
 
 Code, protocol, deviation log and results for the paper
 
-> **Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices** (in preparation for *Solar Physics*).
+> **Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices** (manuscript in preparation).
 
 The study asks how two common pre-processing steps change what a forecast of the sunspot number or of the F10.7 radio
 flux actually measures:
