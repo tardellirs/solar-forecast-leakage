@@ -33,9 +33,9 @@ flux actually measures:
   a tenth, and does the same on surrogate series with no solar physics in them. Decomposed causally, VMD changes the
   error by a few per cent at most. A wavelet transform (MODWT) and CEEMDAN give the same picture, with apparent
   gains of very different sizes.
-- **Thirteen cycles resolve less than it seems.** With equal information dates, the data-driven models beat a
-  re-implemented McNish–Lincoln forecast only one month ahead; intervals and minimum detectable effects are reported
-  for every comparison.
+- **McNish–Lincoln is not beaten at equal information.** With equal information dates, no data-driven model beats a
+  re-implemented McNish–Lincoln forecast once that forecast uses the months of the target window already observed
+  (D26). Intervals and minimum detectable effects are reported for every comparison.
 
 <p align="center">
   <img src="figures/v2/fig03_lead.png" width="49%" alt="Error against effective lead for smoothed and raw inputs">
@@ -126,7 +126,7 @@ python3 -I scripts/reserve_dryrun_check.py        # compare with the published C
 The analysis plan was written and hashed before the final runs: `docs/protocolo.md` (verify with
 `cd docs && shasum -a 256 -c protocolo.sha256`) and deposited with its deviation log on Zenodo on 8 December 2026,
 before the reserve was evaluated: [doi:10.5281/zenodo.24974241](https://doi.org/10.5281/zenodo.24974241). It is not a preregistration. Every later change, including the
-eleven decided after test results had been seen, is logged with its reason in `docs/desvios.md` (D1–D24). Both
+thirteen decided after test results had been seen, is logged with its reason in `docs/desvios.md` (D1–D26). Both
 documents are in Portuguese; the paper's Methods section gives them in English. Scripts named `pilot_*`, `deep_leak.py`, `vmd_leak.py`,
 `vmd_noise_control.py`, `ar_lag_check.py` and `bootstrap.py` belong to the pilot study that preceded the protocol;
 as declared in the protocol (Section 2), the pilot touched the 2023+ segment once.

@@ -1,0 +1,38 @@
+
+ssn, float32, 13 cycles: pooled test RMSE (ratio to no decomposition); lags and penalty chosen on validation
+  where           alpha use                            h=1              h=6             h=12             h=24
+  none                  direct                23.97 (1.00)     31.26 (1.00)     35.74 (1.00)     43.39 (1.00)
+  causal_expand       0 all_modes_direct      24.94 (1.04)     31.87 (1.02)     38.22 (1.07)     44.02 (1.01)
+  causal_expand       0 modes_plus_raw        23.93 (1.00)     31.78 (1.02)     36.42 (1.02)     43.82 (1.01)
+  causal_fixed        0 all_modes_direct      24.94 (1.04)     31.87 (1.02)     38.22 (1.07)     44.02 (1.01)
+  causal_fixed        0 modes_plus_raw        23.93 (1.00)     31.78 (1.02)     36.42 (1.02)     43.82 (1.01)
+
+ssn, float64, 13 cycles: pooled test RMSE (ratio to no decomposition); lags and penalty chosen on validation
+  where           alpha use                            h=1              h=6             h=12             h=24
+  none                  direct                23.97 (1.00)     31.26 (1.00)     35.74 (1.00)     43.39 (1.00)
+  causal_expand       0 all_modes_direct      24.94 (1.04)     31.87 (1.02)     38.22 (1.07)     44.02 (1.01)
+  causal_expand       0 modes_plus_raw        23.93 (1.00)     31.78 (1.02)     36.42 (1.02)     43.82 (1.01)
+  causal_fixed        0 all_modes_direct      24.94 (1.04)     31.87 (1.02)     38.22 (1.07)     44.02 (1.01)
+  causal_fixed        0 modes_plus_raw        23.93 (1.00)     31.78 (1.02)     36.42 (1.02)     43.82 (1.01)
+
+ssn, float32: per-cycle RMSE against no decomposition: cycles won / median ratio / Wilcoxon p
+  causal_expand       0 all_modes_direct   1/13  1.04 p=0.002   3/13  1.02 p=0.146   0/13  1.04 p=0.000   3/13  1.01 p=0.005
+  causal_expand       0 modes_plus_raw     7/13  1.00 p=1.000   0/13  1.02 p=0.000   2/13  1.02 p=0.003   2/13  1.01 p=0.003
+  causal_fixed        0 all_modes_direct   1/13  1.04 p=0.002   3/13  1.02 p=0.146   0/13  1.04 p=0.000   3/13  1.01 p=0.005
+  causal_fixed        0 modes_plus_raw     7/13  1.00 p=1.000   0/13  1.02 p=0.000   2/13  1.02 p=0.003   2/13  1.01 p=0.003
+
+ssn, float32: pooled test MAE (ratio to no decomposition)
+  none                0 direct                17.49 (1.00)     23.32 (1.00)     26.72 (1.00)     31.94 (1.00)
+  causal_expand       0 all_modes_direct      18.36 (1.05)     23.66 (1.01)     28.75 (1.08)     32.66 (1.02)
+  causal_expand       0 modes_plus_raw        17.51 (1.00)     23.82 (1.02)     27.26 (1.02)     32.34 (1.01)
+  causal_fixed        0 all_modes_direct      18.36 (1.05)     23.66 (1.01)     28.75 (1.08)     32.66 (1.02)
+  causal_fixed        0 modes_plus_raw        17.51 (1.00)     23.82 (1.02)     27.26 (1.02)     32.34 (1.01)
+
+ssn, float32: stop rule of protocol 9 (effect of global or separate mode_sum below 10% of RMSE?)
+
+Selection effect (ssn, float32): pooled RMSE chosen on validation / best on test; penalty chosen at the low edge / inside / high edge of the grid
+  causal_expand       0 all_modes_direct    24.94/  24.77   31.87/  31.15   38.22/  34.83   44.02/  42.15   40/12/0
+  causal_expand       0 modes_plus_raw      23.93/  23.89   31.78/  30.37   36.42/  34.38   43.82/  41.75   6/46/0
+  causal_fixed        0 all_modes_direct    24.94/  24.77   31.87/  31.15   38.22/  34.83   44.02/  42.15   40/12/0
+  causal_fixed        0 modes_plus_raw      23.93/  23.89   31.78/  30.37   36.42/  34.38   43.82/  41.75   6/46/0
+  none                0 direct              23.97/  23.83   31.26/  29.95   35.74/  34.16   43.39/  41.90   6/46/0

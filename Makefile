@@ -19,6 +19,7 @@ lead:
 	$(PY) scripts/lead_curve.py
 	$(PY) scripts/lead_curve_f107.py > results/lead_curve_f107.txt
 	$(PY) scripts/lead_refs.py > results/lead_refs.txt
+	$(PY) scripts/ml_composite.py > results/ml_composite.txt   # D26: McNish-Lincoln completed with the observed months
 	$(PY) scripts/swpc_ref.py > results/swpc_ref.txt
 	$(PY) scripts/swpc_intervals.py > results/swpc_intervals.txt
 
@@ -77,3 +78,7 @@ sensitivity:
 	  SOLAR_METHOD=$$m $(PY) scripts/decomp_matrix.py --workers $(WORKERS) --only ssn --out results/decomp_$$m --cache cache_alt; \
 	  SOLAR_METHOD=$$m $(PY) scripts/decomp_summary.py results/decomp_$${m}_records.csv.gz > results/decomp_$${m}_summary.txt; \
 	  SOLAR_METHOD=$$m $(PY) scripts/inference.py results/decomp_$${m}_pred --out results/decomp_$$m > results/decomp_$${m}_inference.txt; done
+	# boundary-corrected MODWT coefficients for the causal regimes (D25; about 1 min)
+	SOLAR_METHOD=modwt_bc $(PY) scripts/decomp_matrix.py --workers $(WORKERS) --only ssn --out results/decomp_modwtbc --cache cache_alt
+	SOLAR_METHOD=modwt_bc $(PY) scripts/decomp_summary.py results/decomp_modwtbc_records.csv.gz > results/decomp_modwtbc_summary.txt
+	SOLAR_METHOD=modwt_bc $(PY) scripts/inference.py results/decomp_modwtbc_pred --out results/decomp_modwtbc > results/decomp_modwtbc_inference.txt

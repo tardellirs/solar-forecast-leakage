@@ -10,7 +10,14 @@ matrix code is unchanged:
             implementation (package EMD-signal), 50 trials, noise amplitude 0.005, fixed seed. The three
             fastest IMFs and the remainder (input minus their sum), so the components sum to the input.
 
-Used by decomp_matrix.py through SOLAR_METHOD=modwt or SOLAR_METHOD=ceemdan.
+  modwt_bc  boundary-corrected MODWT coefficients for forecasting (deviation D25; Quilty and Adamowski 2018,
+            J. Hydrol. 563, 336): the wavelet coefficients W1, W2, W3 and the scaling coefficients V3 of the same
+            LA(8), J = 3 transform, NOT the multiresolution analysis. Each coefficient is a one-sided filter of the
+            current and past samples only; the first BC_LEN = (2^J - 1)(L - 1) = 49 values of a segment, which would
+            need samples from before it (circular wrap), are set to NaN and never used. The components do not sum
+            to the input, so only the uses that read the modes as features apply (modes + raw, modes only).
+
+Used by decomp_matrix.py through SOLAR_METHOD=modwt, ceemdan or modwt_bc.
 """
 import numpy as np
 
@@ -64,6 +71,46 @@ def modwt_mra(x, J=J_LEVELS):
     return out
 
 
+BC_LEN = (2 ** J_LEVELS - 1) * (len(LA8) - 1)
+
+
+def _causal_step(v, f, j):
+    """One MODWT pyramid step as a one-sided filter: out[t] = sum_l f[l] v[t - 2^(j-1) l]; NaN where it reaches
+    before the start of the segment."""
+    out = np.zeros_like(v)
+    for l, c in enumerate(f):
+        s = (2 ** (j - 1)) * l
+        sh = np.full_like(v, np.nan)
+        sh[s:] = v[:len(v) - s] if s else v
+        out = out + c * sh
+    return out
+
+
+def modwt_bc(x, J=J_LEVELS):
+    """Rows: V_J, W_J, ..., W_1 (slow to fast), one-sided; the first BC_LEN columns are NaN."""
+    x = np.asarray(x, float)
+    v, W = x, []
+    for j in range(1, J + 1):
+        W.append(_causal_step(v, H, j))
+        v = _causal_step(v, G, j)
+    out = np.vstack([v, *W[::-1]])
+    assert np.isnan(out[:, BC_LEN - 1]).any() and np.isfinite(out[:, BC_LEN:]).all()
+    return out
+
+
+def _check_bc():
+    """Away from the start, the one-sided coefficients equal the circular MODWT coefficients."""
+    x = np.random.default_rng(0).standard_normal(300)
+    v, W = x, []
+    for j in range(1, J_LEVELS + 1):
+        W.append(_modwt_step(v, H, j))
+        v = _modwt_step(v, G, j)
+    circ = np.vstack([v, *W[::-1]])
+    assert np.allclose(modwt_bc(x)[:, BC_LEN:], circ[:, BC_LEN:], atol=1e-12)
+
+
+_check_bc()
+
 _CEEMDAN = None
 
 
@@ -88,4 +135,6 @@ def decompose(x, method):
         return modwt_mra(x)
     if method == "ceemdan":
         return ceemdan4(x)
+    if method == "modwt_bc":
+        return modwt_bc(x)
     raise ValueError(method)

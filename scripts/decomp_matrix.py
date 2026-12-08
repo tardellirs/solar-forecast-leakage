@@ -63,12 +63,14 @@ K = int(os.environ.get("SOLAR_K", "4"))  # number of VMD modes; SOLAR_K=8 is the
 # decomposition method (D23): vmd (default), or modwt / ceemdan from decomp_alt.py, both with four components;
 # they have no bandwidth penalty, so a single placeholder alpha 0 labels their cells
 METHOD = os.environ.get("SOLAR_METHOD", "vmd")
-assert METHOD in ("vmd", "modwt", "ceemdan") and (METHOD == "vmd" or K == 4)
+assert METHOD in ("vmd", "modwt", "ceemdan", "modwt_bc") and (METHOD == "vmd" or K == 4)
 ALPHAS = (200.0, 1000.0, 5000.0) if METHOD == "vmd" else (0.0,)
 CONTROL_ALPHA = 1000.0 if METHOD == "vmd" else 0.0
 LAMBDAS = (1e-6, 1e-4, 1e-2, 1.0, 100.0)  # multiplied by the number of training rows
 PRECISIONS = ("float64", "float32")
 USES = ("mode_sum", "modes_plus_raw", "all_modes_direct")
+if METHOD == "modwt_bc":  # D25: coefficients that do not sum to the series; only the uses that read them as features
+    USES = ("modes_plus_raw", "all_modes_direct")
 EXTRA_USES = ("raw_to_sum", "mode_sum_resid")  # R6
 N_SURROGATES = 20
 RESERVE = dt.date(2023, 1, 1)
@@ -84,6 +86,14 @@ CFG = {
     "daily": dict(leads=(1, 7, 18, 27), lags=(27, 96), tests=range(22, 25), n_val=1,
                   causal={"causal_fixed": 96, "causal_long": 2048}),
 }
+
+
+if METHOD == "modwt_bc":
+    # D25: the fixed window keeps 132 usable coefficients after the BC_LEN boundary values (and an even length);
+    # with one-sided filters the expanding window equals one transform of the whole record, so global and
+    # separate add nothing and are not run
+    CFG["monthly"]["causal"] = {"causal_fixed": 132 + decomp_alt.BC_LEN + 1, "causal_expand": None}
+WHERES = ("none", "global", "separate") if METHOD != "modwt_bc" else ("none",)
 
 
 def first_row(freq, where, mode):
@@ -412,7 +422,7 @@ def future_sensitivity(x, mins, alpha):
                 window = p if where == "causal_fixed" else None
                 m = causal_chunk((series, alpha, window, p, 264, np.array([t])))[1][0]
             feats.append(m)
-        out[where] = float(np.max(np.abs(feats[0] - feats[1])))
+        out[where] = float(np.nanmax(np.abs(feats[0] - feats[1])))  # nanmax: modwt_bc boundary values are NaN
     return out
 
 
@@ -467,7 +477,7 @@ def main():
             freq, x, mins = sets[name]
             cycles = (20, 24) if a.quick else CFG[freq]["tests"]
             for alpha in alphas[name]:
-                for where in ("none", "global", "separate", *CFG[freq]["causal"]):
+                for where in (*WHERES, *CFG[freq]["causal"]):
                     if where == "none" and alpha != alphas[name][0]:
                         continue
                     if where.startswith("causal"):
