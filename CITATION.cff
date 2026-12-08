@@ -8,6 +8,7 @@ authors:
     affiliation: "Federal Institute of São Paulo (IFSP)"
     orcid: "https://orcid.org/0000-0002-3135-3656"
 license: MIT
+doi: 10.5281/zenodo.24974394
 repository-code: "https://github.com/tardellirs/solar-forecast-leakage"
 version: 1.0.0
 keywords:

@@ -1,7 +1,7 @@
 # input data are downloaded by scripts/get_data.py, never committed
 data/*
 !data/README.md
-# regenerated intermediate outputs (archived on Zenodo)
+# regenerated intermediate outputs (not committed)
 results/decomp_records.csv.gz
 results/decomp_pred/
 results/decomp_nets_pred/
