@@ -1,0 +1,13 @@
+lead_curve                   largest relative SSE difference / max |pred diff|: 3.70e-16
+lead_refs                    largest relative SSE difference / max |pred diff|: 2.10e-16
+lead_curve_f107              largest relative SSE difference / max |pred diff|: 2.29e-16
+decomp_none                  largest relative SSE difference / max |pred diff|: 1.24e-06
+maxabs_none                  largest relative SSE difference / max |pred diff|: 1.07e-04
+decomp_global                largest relative SSE difference / max |pred diff|: 1.82e-05
+maxabs_global                largest relative SSE difference / max |pred diff|: 5.22e-03
+decomp_separate              largest relative SSE difference / max |pred diff|: 9.06e-07
+maxabs_separate              largest relative SSE difference / max |pred diff|: 3.03e-04
+decomp_causal_fixed          largest relative SSE difference / max |pred diff|: 1.12e-06
+maxabs_causal_fixed          largest relative SSE difference / max |pred diff|: 3.05e-04
+decomp_causal_expand         largest relative SSE difference / max |pred diff|: 3.53e-06
+maxabs_causal_expand         largest relative SSE difference / max |pred diff|: 5.27e-04
