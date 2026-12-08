@@ -4,7 +4,7 @@ PY      ?= python3 -I
 FIGPY   ?= $(PY)
 WORKERS ?= 6
 
-.PHONY: all test data lead checks figures decomp nets-lead nets-decomp sensitivity clean-figures
+.PHONY: all test data lead checks reserve-dryrun figures decomp nets-lead nets-decomp sensitivity clean-figures
 
 all: test lead checks figures
 
@@ -48,6 +48,12 @@ checks:
 	{ for a in 1000 5000; do echo "=== separate_block_spectra.py $$a"; $(PY) scripts/separate_block_spectra.py $$a; \
 	    echo "=== separate_block_counterfactual.py $$a 12"; $(PY) scripts/separate_block_counterfactual.py $$a 12; done; \
 	  echo "=== separate_block_f107.py 1000"; $(PY) scripts/separate_block_f107.py 1000; } > results/separate_block_check.txt
+
+# dry run of the single reserve evaluation (D24): Cycle 24 in place of the reserve, about 1 min. The final run,
+# scripts/reserve_eval.py --final, was made once on 2026-12-08 and refuses to run again (results/reserve/LOCK).
+reserve-dryrun:
+	$(PY) scripts/reserve_eval.py --dry-run
+	$(PY) scripts/reserve_dryrun_check.py > results/reserve_dryrun/check.txt
 
 figures:
 	$(FIGPY) scripts/fig_modes_data.py
