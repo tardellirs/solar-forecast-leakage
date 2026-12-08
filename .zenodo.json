@@ -1,0 +1,30 @@
+{
+  "title": "Effective lead time and decomposition leakage in data-driven forecasts of solar activity indices: code, protocol and results",
+  "upload_type": "software",
+  "description": "Code, evaluation protocol, deviation log, result files and test predictions for the study \"Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices\". It measures the effective lead time of forecasts of centred-smoothed solar indices (13-month smoothed sunspot number, 81-day F10.7) and the leakage introduced when a signal decomposition (VMD, wavelet, CEEMDAN) is computed over the forecast span, with a rolling origin over test cycles 12-24. The protocol and deviation log are also archived separately (doi:10.5281/zenodo.24974241).",
+  "creators": [
+    {
+      "name": "Stekel, Tardelli Ronan Coelho",
+      "affiliation": "Federal Institute of São Paulo (IFSP)",
+      "orcid": "0000-0002-3135-3656"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "solar cycle",
+    "sunspot number",
+    "F10.7",
+    "forecast verification",
+    "data leakage",
+    "variational mode decomposition",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24974241",
+      "relation": "isSupplementedBy",
+      "resource_type": "other",
+      "scheme": "doi"
+    }
+  ]
+}
