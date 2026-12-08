@@ -208,3 +208,22 @@ Todas estão em `scripts/baselines.py` e são causais: mudar os dados depois da 
 - **Como rodou:** `SOLAR_METHOD=modwt` e `SOLAR_METHOD=ceemdan` em `scripts/decomp_matrix.py --only ssn` (ridge, SSN, todos os regimes e usos), com as decomposições em `scripts/decomp_alt.py`. MODWT: ondaleta LA(8), J = 3, análise de multirresolução (S3, D3, D2, D1), fronteira circular, conferida contra a PyWavelets (diferença < 1e-13). CEEMDAN: PyEMD (EMD-signal 1.10), 50 realizações, ε = 0,005, semente fixa, três IMFs mais o restante. Os dois somam exatamente a série e têm quatro componentes, como o VMD com K = 4. Sem parâmetro de banda: as células levam α = 0 como rótulo.
 - **Ajuste numérico (R10):** com componentes que somam a série, "modos + bruto" fica exatamente colinear e a SVD padrão (gesdd) falhou em uma tarefa; o ajuste passa a usar o driver gesvd só quando a SVD padrão falha. Não altera nenhum resultado anterior (a falha nunca ocorreu com VMD).
 - **Momento:** pedida pelos dois pareceres independentes, depois de ver os resultados de teste. É análise de sensibilidade; o VMD continua sendo o método principal.
+
+## 2026-12-08: avaliação única da reserva
+
+### D24. Plano da avaliação única da reserva (escrito e publicado antes de ler a reserva)
+
+O protocolo (Seção 2) manda avaliar a reserva uma única vez, no fim, mas não fixa o desenho. Este plano foi escrito e publicado no repositório público antes de qualquer análise ler dados de 2023 em diante.
+
+- **Dados:** a mesma cópia de 07/12/2026, sem atualização. Reserva = alvos a partir de 2023-01 até o fim dessa cópia: SSN suavizada até 2026-05, SSN mensal até 2026-11 (os últimos meses são provisórios no SILSO e entram como estão), F10.7 diário observado (OBS/INT) até 2026-12-06; valores previstos (PRD/PRM) não entram.
+- **Desenho:** um único bloco de teste com os alvos da reserva. Validação nos dois ciclos anteriores (SSN: ciclos 23 e 24; F10.7: ciclo 24), como na origem móvel; treino antes deles; reajuste em tudo o que vem antes de 2023-01, sem que nenhum alvo de treino use dado bruto da reserva (Seção 3 do protocolo). Grades, regras de escolha e semente iguais às da origem móvel.
+- **Análises (só estas):**
+  1. Antecedência efetiva, SSN: persistência, climatologia, AR-A e AR-B, curva de L = −6 a 24 meses.
+  2. Referências, SSN: McNish–Lincoln (forma da NOAA, por fase, e forma com um coeficiente por antecedência) e análogos, L = 1, 6, 12, 24.
+  3. Antecedência efetiva, F10.7: persistência, McNish–Lincoln, AR-A e AR-B, mesmas antecedências da origem móvel.
+  4. Decomposição, SSN: VMD K = 4, α = 1000, ridge, float32, regimes nenhum, global, blocos separados, causal fixa e causal expansível, os três usos dos modos, h = 1, 6, 12, 24. A decomposição global usa a série inteira da cópia, até 2026-11.
+  Não entram: redes, MODWT, CEEMDAN, K = 8, substitutos e decomposição do F10.7.
+- **Inferência:** um ciclo incompleto (cerca de 41 meses suavizados e 47 mensais): resultados descritivos. Razões de RMSE com bootstrap circular em blocos de 12 meses (F10.7: 81 dias), 4000 reamostragens, semente 20261208.
+- **O que se espera, se os resultados da origem móvel valem:** (i) AR-A no horizonte nominal h tem erro próximo do AR-B na antecedência L = h − 6; (ii) a decomposição global tem razão bem abaixo de 1 em h = 1 e as causais ficam perto de 1; (iii) nenhuma previsão sobre redes contra McNish–Lincoln.
+- **Execução única:** `scripts/reserve_eval.py`. Antes, um ensaio com o ciclo 24 no papel de reserva (dados cortados em 2023-01) tem de reproduzir os resultados já publicados desse ciclo. A execução final grava `results/reserve/LOCK` antes de ler os dados e se recusa a rodar de novo. O resultado entra no artigo como estiver.
+- **Contato prévio com a reserva:** além do piloto (Seção 2 do protocolo), ao conferir o fim dos arquivos nesta sessão apareceram na tela os valores mensais brutos de 2026-10 e 2026-11 (e o primeiro dígito dos de 2026-09 a 2026-11). Nenhuma análise os usou.
