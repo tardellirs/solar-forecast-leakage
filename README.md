@@ -94,7 +94,7 @@ Data are © their providers and are used under their terms; please cite them as 
 | Decomposition, networks | `nets-decomp` | `decomp_nets.py` (resumable), `inference.py` | `decomp_nets*` | ~550 CPU-hours |
 | Mechanism and checks | `checks` | `filter_weights.py`, `jeon_metrics.py`, `separate_block_*.py` | `filter_weights.*`, `jeon_metrics.txt`, `separate_block_check.txt` | minutes |
 | Sensitivity analyses (D20, D22, D23) | `sensitivity` | same scripts with `SOLAR_SENS=ssn1849` or `f107adj`; `SOLAR_K=8` for eight VMD modes; `SOLAR_METHOD=modwt` or `ceemdan` (`decomp_alt.py`, `requirements-alt.txt`) | `*_ssn1849*`, `*_f107adj*`, `lead_curve_f107_adj.*`, `decomp_k8_*`, `decomp_modwt_*`, `decomp_ceemdan_*` | ~2 h on 7 cores |
-| Figures | `figures` | `fig_modes_data.py`, `figures_v2.py` (style in `figstyle.py`), `social_card.py` | `results/fig_modes.npz`, `figures/v2/`, `social_card.png` | ~1 min |
+| Figures | `figures` | `fig_modes_data.py`, `figures_v2.py` (style in `figstyle.py`), `social_card.py` | `results/fig_modes.npz`, `figures/v2/`, `social_card.png` | ~2 min |
 
 The network steps ran on a 180-vCPU cloud machine (Python 3.12.3, numpy 2.5.5, scipy 1.18.1, torch 2.15.0+cpu);
 everything else on a laptop (Python 3.14, numpy 2.4, scipy 1.17).

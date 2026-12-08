@@ -1341,13 +1341,186 @@ def fig_regimes():
     return OUT / "fig02_regimes.pdf"
 
 
+# ================================================================ Fig. 10
+METHODS = (  # (label, inference file, alpha label, marker, line style, colour)
+    ("VMD, $K=4$", "decomp_inference.csv", 1000.0, "o", "-", fs.INK),
+    ("VMD, $K=8$", "decomp_k8_inference.csv", 1000.0, "o", "--", fs.GREY["mid"]),
+    ("wavelet (MODWT)", "decomp_modwt_inference.csv", 0.0, "s", "-", "#882255"),   # wine and olive (Tol muted): no
+    ("CEEMDAN", "decomp_ceemdan_inference.csv", 0.0, "^", "-", "#999933"),          # clash with regime or model colours
+)
+
+
+def fig_methods():
+    r"""Caption draft (paste into LaTeX):
+
+    \caption{The conclusions do not depend on the decomposition method; the size of the apparent gain does.
+    RMSE ratio to no decomposition for the monthly sunspot number, ridge regression with modes and raw series as
+    inputs, by regime and horizon $h$ in months, for VMD with four and eight modes ($\alpha=1000$), a wavelet
+    multiresolution analysis (MODWT) and CEEMDAN; bars: 95\% block-bootstrap intervals. The global gain varies by a factor of about 60 across
+    orders of magnitude across methods, the causal ratios stay at 1, and only VMD is unstable on separate blocks.}
+    % src: scripts/figures_v2.py fig_methods; results/decomp_inference.csv, decomp_k8_inference.csv,
+    %      decomp_modwt_inference.csv, decomp_ceemdan_inference.csv (series ssn, use modes_plus_raw)
+    """
+    PANELS = (("global", "global"), ("separate", "separate blocks"), ("causal_expand", "causal, expanding window"))
+    fig = fs.figure(6.0)
+    Lm, gap, fw = 1.45, 0.35, (12.0 - 1.45 - 0.15 - 0.35 - 0.95) / 3   # wider gap before the zoomed panel (c)
+    lo, hi = 0.005, 20.0
+    xs = np.arange(len(HORIZONS))
+    off = np.linspace(-0.18, 0.18, len(METHODS))
+    get = lambda f, a, w, h: inf_cell(inference(f), series="ssn", where=w, alpha=a, use=USE_MAIN, lead=h)  # noqa: E731
+    for j, (w, title) in enumerate(PANELS):
+        ax = fs.axes_cm(fig, Lm + j * (fw + gap) + (0.95 - gap if j == 2 else 0), 1.25, fw, 4.15)
+        if j < 2:
+            fs.ratio_axis(ax, lo, hi, ticks=(0.01, 0.03, 0.1, 0.3, 1, 3, 10), labels=j == 0)
+        else:   # zoomed scale: every causal ratio and interval lies within 0.93-1.07
+            fs.ratio_axis(ax, 0.92, 1.087, ticks=(0.95, 1, 1.05))
+            ax.text(0.97, 0.04, "zoomed scale", transform=ax.transAxes, ha="right", va="bottom", fontsize=fs.FS_CELL, color=fs.GREY["dark"])
+        ax.set_xlim(-0.5, len(HORIZONS) - 0.5)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([str(h) for h in HORIZONS])
+        ax.set_xlabel("horizon $h$ (months)")
+        for k, (name, f, a, mk, ls, col) in enumerate(METHODS):
+            r = [get(f, a, w, h) for h in HORIZONS]
+            y = np.array([float(x["ratio"]) for x in r])
+            l_ = np.array([float(x["ci132_lo"]) for x in r])
+            u_ = np.array([float(x["ci132_hi"]) for x in r])
+            assert (y.min() > lo and u_.max() < hi) if j < 2 else (l_.min() > 0.92 and u_.max() < 1.087), (name, w)
+            ax.vlines(xs + off[k], l_, u_, color=col, lw=fs.LW_CI, zorder=3)
+            ax.plot(xs + off[k], y, ls=ls, lw=fs.LW_DATA, color=col, marker=mk, ms=3.6, mfc=col if k != 1 else "white",
+                    mec=col, mew=0.8, zorder=4)
+        fs.facet_header(ax, title)
+        fs.panel_label(ax, "abc"[j], dx=-1.2 if j == 0 else (-0.95 if j == 2 else -0.3))
+        if j == 0:
+            ax.set_ylabel("RMSE ratio to\nno decomposition", linespacing=1.1)
+    fig.legend([fs.handle(col, marker=mk, ls=ls, ms=3.6, mfc=col if k != 1 else "white") for k, (_, _, _, mk, ls, col) in enumerate(METHODS)],
+               [m[0] for m in METHODS], loc="lower left", bbox_to_anchor=((Lm - 0.1) / 12, 0.05 / 6.0), ncol=4,
+               handlelength=2.2, handletextpad=0.4, columnspacing=1.2, borderaxespad=0)
+    v = lambda i, w, h: float(get(METHODS[i][1], METHODS[i][2], w, h)["ratio"])  # noqa: E731
+    check("fig10 VMD K=4 global h=1", round(v(0, "global", 1), 3), 0.121, 0)
+    check("fig10 VMD K=8 global h=1", round(v(1, "global", 1), 2), 0.05, 0)
+    check("fig10 MODWT global h=1", round(v(2, "global", 1), 3), 0.009, 0)
+    check("fig10 CEEMDAN global h=1", round(v(3, "global", 1), 2), 0.59, 0)
+    causal = [v(i, w, h) for i in range(4) for w in ("causal_expand", "causal_fixed") for h in HORIZONS]
+    check("fig10 causal ratios, all methods and horizons: max |ratio - 1|", round(max(abs(c - 1) for c in causal), 2), 0.02, 0.005)
+    return fs.save(fig, OUT, "fig10_methods")
+
+
+# ================================================================ ESM figure: Fig. 6 for the wavelet and CEEMDAN
+def load_pred_alt(method, where, c):
+    d = np.load(RES / f"decomp_{method}_pred" / f"ssn_{where}_a0_c{c}.npz")
+    key = "direct" if where == "none" else USE_MAIN
+    return d["tau"], d["y"], {h: d[f"h{h}|{key}|float32"].astype(float) for h in HORIZONS}
+
+
+def fig_methods_cycles():
+    r"""Caption draft (paste into LaTeX):
+
+    \caption{Figure~6 of the article for the two other decompositions. (a) Solar Cycle 20, forecasts made six
+    months ahead with the wavelet (MODWT): observed monthly sunspot number (black) and ridge forecasts without
+    decomposition (grey), with the global decomposition (orange) and with the causal expanding-window decomposition
+    (blue). (b) RMSE ratio to no decomposition for the four regimes and four horizons $h$, for the wavelet (top)
+    and CEEMDAN (bottom): one point per test cycle, diamond = pooled ratio, bar = 95\% block-bootstrap interval.
+    Modes and raw series as inputs; below 1 means lower apparent error than without decomposition.}
+    % src: scripts/figures_v2.py fig_methods_cycles; results/decomp_modwt_pred/, results/decomp_ceemdan_pred/
+    %      (ssn_*_a0_c{12..24}.npz); results/decomp_modwt_inference.csv, results/decomp_ceemdan_inference.csv
+    """
+    M2 = (("modwt", "wavelet (MODWT)"), ("ceemdan", "CEEMDAN"))
+    pred = {(m, w, c): load_pred_alt(m, w, c) for m, _ in M2 for w in ("none",) + REGIMES for c in CYCLES}
+    sse = {}
+    for (m, w, c), (tau, y, pr) in pred.items():
+        t0, y0, _ = pred[(m, "none", c)]
+        assert np.array_equal(tau, t0) and np.array_equal(y, y0), (m, w, c)
+        for h in HORIZONS:
+            sse[m, w, c, h] = float(np.sum((pr[h] - y) ** 2))
+    ratio = {(m, w, h): np.array([np.sqrt(sse[m, w, c, h] / sse[m, "none", c, h]) for c in CYCLES])
+             for m, _ in M2 for w in REGIMES for h in HORIZONS}
+    inf = {(m, r["where"], int(r["lead"])): r for m, _ in M2 for r in read(f"decomp_{m}_inference.csv")
+           if r["series"] == "ssn" and r["use"] == USE_MAIN}
+
+    fig = fs.figure(12.4)
+    L, Wd = 1.45, 10.27
+    # ------------------------------------------------ (a) Cycle 20, h = 6, wavelet
+    c_a, h_a = 20, 6
+    tau, y, _ = pred[("modwt", "none", c_a)]
+    yr = 1749 + (tau + 0.5) / 12
+    ax = fs.axes_cm(fig, L, 8.55, Wd, 3.0)
+    col = {"none": fs.GREY["dark"], "global": fs.REGIME["global"], "causal_expand": fs.REGIME["causal_expand"]}
+    lw = {"none": fs.LW_DATA, "global": fs.LW_MAIN, "causal_expand": 0.7}
+    zo = {"none": 4, "causal_expand": 3, "global": 5}
+    rm = {w: np.sqrt(sse["modwt", w, c_a, h_a] / len(y)) for w in ("none", "global", "causal_expand")}
+    ax.plot(yr, y, color=fs.INK, lw=0.45, zorder=6)
+    ax.plot(yr, y, "o", ms=2.0, mfc=fs.INK, mec="white", mew=0.25, zorder=7)
+    for w in ("none", "causal_expand", "global"):
+        ax.plot(yr, pred[("modwt", w, c_a)][2][h_a], color=col[w], lw=lw[w], zorder=zo[w], ls=(0, (3, 1.5)) if w == "none" else "-")
+    top = max(float(y.max()), *(float(pred[("modwt", w, c_a)][2][h_a].max()) for w in col))
+    ax.set_ylim(0, 1.22 * top)
+    ax.set_xlim(yr[0] - 0.15, yr[-1] + 0.15)
+    ax.set_ylabel("Monthly sunspot number")
+    ax.xaxis.set_major_locator(fs.FixedLocator(np.arange(1700, 2030, 1)))
+    ax.xaxis.set_major_formatter(fs.FuncFormatter(lambda v, _p: f"{v:.0f}"))
+    ax.legend([fs.handle(lw=0.45, marker="o", ms=2.0), fs.handle(col["global"], lw=lw["global"]),
+               fs.handle(col["none"], lw=lw["none"], ls=(0, (3, 1.5))), fs.handle(col["causal_expand"], lw=lw["causal_expand"])],
+              ["observed", f"global wavelet (RMSE {rm['global']:.1f})", f"no decomposition (RMSE {rm['none']:.1f})",
+               f"causal wavelet, expanding window (RMSE {rm['causal_expand']:.1f})"],
+              loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2, handlelength=1.8, borderaxespad=0.1)
+    ax.text(0.012, 0.95, f"Cycle {c_a}, wavelet (MODWT), forecasts made $h = {h_a}$ months ahead",
+            transform=ax.transAxes, ha="left", va="top", fontsize=fs.FS_TICK)
+    fs.panel_label(ax, "a", dx=-1.35)
+
+    # ------------------------------------------------ (b) per-cycle strips, one row per method
+    gap = 0.22
+    fw = (Wd - 3 * gap) / 4
+    jit = fs.jitter(len(CYCLES), 0.17)
+    lo, hi = 0.004, 4.0
+    assert min(r_.min() for r_ in ratio.values()) > lo and max(r_.max() for r_ in ratio.values()) < hi
+    for row, (m, mname) in enumerate(M2):
+        for j, h in enumerate(HORIZONS):
+            a = fs.axes_cm(fig, L + j * (fw + gap), 4.35 - row * 3.15, fw, 2.75)
+            fs.ratio_axis(a, lo, hi, ticks=(0.01, 0.03, 0.1, 0.3, 1, 3), labels=j == 0)
+            for i, w in enumerate(REGIMES):
+                fs.cycle_points(a, i - 0.14 + jit, ratio[m, w, h], fs.REGIME[w])
+                q = inf[m, w, h]
+                fs.pooled_mark(a, i + 0.27, float(q["ratio"]), float(q["ci132_lo"]), float(q["ci132_hi"]), fs.REGIME[w])
+            a.set_xlim(-0.6, 3.6)
+            a.set_xticks([])
+            if row == 0:
+                fs.facet_header(a, f"$h = {h}$ month" + ("s" if h > 1 else ""))
+            if j == 0:
+                a.set_ylabel(f"{mname}\nRMSE ratio", linespacing=1.1)
+                if row == 0:
+                    fs.panel_label(a, "b", dx=-1.35, dy=0.12)
+    x0 = 1.05 / 12.0
+    fig.legend([fs.handle(fs.REGIME[w], marker="D", ls="none", ms=fs.MS_AGG - 0.5, mec="white") for w in REGIMES],
+               [fs.REGIME_NAME[w] for w in REGIMES], loc="lower left", bbox_to_anchor=(x0 - 0.012, 0.42 / 12.4),
+               ncol=4, handletextpad=0.1, columnspacing=1.0, borderaxespad=0)
+    fig.legend([fs.handle(fs.GREY["dark"], marker="o", ls="none", ms=fs.MS_CYCLE, alpha=fs.A_POINT),
+                fs.handle(fs.GREY["dark"], marker="D", ls="none", ms=fs.MS_AGG - 0.5, mec="white")],
+               ["one test cycle", "pooled over the 13 cycles; bar: 95\\% block-bootstrap interval"],
+               loc="lower left", bbox_to_anchor=(x0 - 0.012, 0.06 / 12.4), ncol=2, handletextpad=0.1,
+               columnspacing=1.0, borderaxespad=0)
+
+    # ------------------------------------------------ checks against the result files
+    worst_r = worst_m = 0.0
+    for m, _ in M2:
+        for w in REGIMES:
+            for h in HORIZONS:
+                got = np.sqrt(sum(sse[m, w, c, h] for c in CYCLES) / sum(sse[m, "none", c, h] for c in CYCLES))
+                worst_r = max(worst_r, abs(got - float(inf[m, w, h]["ratio"])))
+                worst_m = max(worst_m, abs(np.median(ratio[m, w, h]) - float(inf[m, w, h]["median_cycle_ratio"])))
+                assert int(np.sum(ratio[m, w, h] < 1)) == int(inf[m, w, h]["wins"]), (m, w, h)
+    check("figS methods: pooled ratios from per-cycle predictions vs inference CSVs (32 cells), max abs diff", worst_r, 0.0, 0.001)
+    check("figS methods: median per-cycle ratios vs inference CSVs (32 cells), max abs diff", worst_m, 0.0, 0.001)
+    check("figS methods: wavelet global, cycles below 1 at every horizon", int(sum((ratio["modwt", "global", h] < 1).sum() for h in HORIZONS)), 52, 0)
+    return fs.save(fig, OUT, "figE1_methods_cycles")
+
+
 FIGS = {}
 
 
 if __name__ == "__main__":
     FIGS.update({"data": fig_data, "lead": fig_lead, "refs": fig_refs, "regimes": fig_regimes, "modes": fig_modes,
                  "leak": fig_leak, "controls": fig_controls, "matrix": fig_matrix, "instab": fig_instab,
-                 "resolve": fig_resolve, "f107": fig_f107, "swpc": fig_swpc})
+                 "resolve": fig_resolve, "f107": fig_f107, "swpc": fig_swpc, "methods": fig_methods, "methods_cycles": fig_methods_cycles})
     which = sys.argv[1:] or [k for k in FIGS if k != "resolve"]   # Fig. 10 left the paper: only on request
     for name in which:
         print("written:", FIGS[name]())
