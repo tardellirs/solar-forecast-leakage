@@ -2,13 +2,12 @@
 
     python3 -I scripts/social_card.py      # writes figures/social_card.png (needs matplotlib)
 
-Needs the downloaded data (data/README.md) and the saved test predictions of the full run (results/decomp_pred).
+Needs the saved test predictions of the full run (results/decomp_pred).
 
 Left: title and the two findings. Right, top: pooled RMSE of the autoregression on the 13-month smoothed SSN,
 cycles 12-24, fed smoothed inputs and placed at its nominal horizon, against the same model fed raw inputs at the
 effective lead (panel a of Figure 3). Right, bottom: one-month RMSE ratio to no decomposition in each of the 13 test
 cycles, ridge regression with the modes and the raw series as inputs, VMD alpha = 1000 (panel b of Figure 5).
-Bottom strip: yearly mean of the monthly sunspot number, 1749-2022 (the 2023+ reserve is not read).
 """
 import csv
 import os
@@ -20,21 +19,19 @@ os.environ.setdefault("MPLBACKEND", "Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RES, DATA, OUT = ROOT / "results", ROOT / "data", ROOT / "figures"
 
-BG, PANEL = "#0b1324", "#111c33"
-INK, INK2, MUTED, GRID = "#f3f5f9", "#b8c2d3", "#7d8aa3", "#243150"
-SUN, SKY = "#f0a43a", "#5fb8ec"          # smoothed inputs / global regime ; raw inputs / causal regimes
-LEAK = "#ff7a59"                          # global decomposition: the leak
-REG = {"global": LEAK, "separate": "#cc79a7", "causal_fixed": "#9ad0f0", "causal_expand": SKY}
+BG = PANEL = "#ffffff"
+INK, INK2, MUTED, GRID = "#1a1f2b", "#4a5262", "#8a93a3", "#e9ebef"
+SUN, SKY = "#d55e00", "#0b5c99"          # smoothed inputs / global regime ; raw inputs / causal regimes
+LEAK = SUN                          # global decomposition: the leak
+REG = {"global": LEAK, "separate": "#9aa1ac", "causal_fixed": "#6f9cc4", "causal_expand": SKY}
 REG_NAME = {"global": "global", "separate": "separate blocks", "causal_fixed": "causal, fixed",
             "causal_expand": "causal, expanding"}
 CYCLES = tuple(range(12, 25))
-RESERVE_FROM = 2023                       # never read
 
 
 def pick_font():
@@ -80,16 +77,6 @@ def cycle_ratios(h=1):
     return out, pooled
 
 
-def yearly_ssn():
-    acc = defaultdict(list)
-    for ln in (DATA / "SN_m_tot_V2.0.txt").read_text().splitlines():
-        p = ln.split()
-        if len(p) >= 4 and int(p[0]) < RESERVE_FROM:
-            acc[int(p[0])].append(float(p[3]))
-    yr = np.array(sorted(acc))
-    assert all(len(acc[y]) == 12 for y in yr)
-    return yr, np.array([np.mean(acc[y]) for y in yr])
-
 
 def style_axes(ax):
     ax.set_facecolor("none")
@@ -107,7 +94,7 @@ def card_panel(fig, x, y, w, h):
     """Rounded backdrop, in figure pixels."""
     W, H = fig.get_size_inches() * fig.dpi
     fig.patches.append(FancyBboxPatch((x / W, y / H), w / W, h / H, boxstyle="round,pad=0,rounding_size=0.012",
-                                      transform=fig.transFigure, fc=PANEL, ec="#1d2944", lw=1.0, zorder=0))
+                                      transform=fig.transFigure, fc="#fafbfc", ec="#e3e6eb", lw=1.0, zorder=0))
 
 
 def main():
@@ -116,25 +103,14 @@ def main():
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor=BG)
     px = lambda x, y: (x / W, y / H)  # noqa: E731
 
-    # ---------------------------------------------------------------- sunspot stripes along the bottom edge
-    yr, ssn = yearly_ssn()
-    assert yr[0] == 1749 and yr[-1] < RESERVE_FROM
-    sax = fig.add_axes([0, 0, 1, 16 / H])
-    cmap = LinearSegmentedColormap.from_list("sun", ["#1a2440", "#5a3a2a", "#c8662a", SUN, "#ffe1a0"])
-    sax.imshow(ssn[None, :], aspect="auto", cmap=cmap, vmin=0, vmax=np.percentile(ssn, 98),
-               extent=(yr[0], yr[-1] + 1, 0, 1), interpolation="nearest")
-    sax.set_axis_off()
-    fig.text(*px(56, 24), f"yearly sunspot number, {yr[0]}–{yr[-1]}", fontsize=9.5, color=MUTED,
-             va="bottom")
-
     # ---------------------------------------------------------------- left column: title and findings
-    fig.text(*px(56, 578), "SOLAR PHYSICS   ·   OPEN PROTOCOL, CODE AND DATA", fontsize=12, color=SUN,
+    fig.text(*px(56, 578), "SOLAR PHYSICS   ·   OPEN PROTOCOL, CODE AND DATA", fontsize=12, color=SKY,
              weight="bold", va="center")
     fig.text(*px(54, 552), "Effective lead time and\ndecomposition leakage in\ndata-driven solar forecasts",
              fontsize=31, color=INK, weight="bold", va="top", linespacing=0.98)
 
     def finding(y, big, col, line1, line2):
-        fig.text(*px(56, y), big, fontsize=40, color=col, weight="bold", va="center", ha="left")
+        fig.text(*px(56, y), big, fontsize=40, color=INK, weight="bold", va="center", ha="left")
         fig.text(*px(214, y + 13), line1, fontsize=14, color=INK, va="center")
         fig.text(*px(214, y - 12), line2, fontsize=14, color=INK2, va="center")
 
@@ -165,17 +141,17 @@ def main():
     xa, ya_ = La[ka] + half, ra[ka]
     xb, yb_ = Lb[kb], rb[kb]
     common = np.intersect1d(xa, xb)
-    ax.fill_between(common, np.interp(common, xa, ya_), np.interp(common, xb, yb_), color=SUN, alpha=0.20, lw=0)
+    ax.fill_between(common, np.interp(common, xa, ya_), np.interp(common, xb, yb_), color=SUN, alpha=0.08, lw=0)
     ax.plot(xa, ya_, color=SUN, lw=2.6, ls=(0, (4.5, 2.2)))
     ax.plot(xb, yb_, color=SKY, lw=2.8, solid_capstyle="round")
     y_rep, y_true = ra[La == h - half][0], rb[Lb == h][0]
     ax.annotate("", xy=(h - half + 0.15, y_rep), xytext=(h - 0.25, y_rep),
                 arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4, mutation_scale=12))
     ax.text(h - half / 2, y_rep, "6 mo", ha="center", va="center", fontsize=11, color=INK, weight="bold", zorder=7,
-            bbox=dict(boxstyle="round,pad=0.18", fc=PANEL, ec="none"))
+            bbox=dict(boxstyle="round,pad=0.18", fc="#fafbfc", ec="none"))
     ax.plot([h, h], [y_rep, y_true], color=INK2, lw=1.0, ls=":")
     for yv, c in ((y_rep, SUN), (y_true, SKY)):
-        ax.plot([h], [yv], "o", ms=8.5, color=c, mec=PANEL, mew=2.2, zorder=6)
+        ax.plot([h], [yv], "o", ms=8.5, color=c, mec="#fafbfc", mew=2.2, zorder=6)
     ax.text(h + 0.9, y_rep - 0.6, "reported as 12-month\n(smoothed inputs)", va="top", fontsize=10.5, color=SUN,
             linespacing=1.15)
     ax.text(h - 0.9, y_true + 0.8, "true 12-month lead\n(raw inputs)", va="bottom", ha="right", fontsize=10.5,
@@ -201,12 +177,12 @@ def main():
     order = ["global", "separate", "causal_fixed", "causal_expand"]
     lo, hi = 0.08, max(16.0, float(max(r.max() for r in ratios.values())) * 1.3)
     rng = np.random.default_rng(3)
-    bx.axvspan(lo, 1, color=LEAK, alpha=0.06, lw=0)
+    bx.axvspan(lo, 1, color=LEAK, alpha=0.035, lw=0)
     bx.axvline(1, color=INK2, lw=1.1, ls=(0, (3, 2)))
     for i, w in enumerate(order):
         yv = len(order) - 1 - i
         r = ratios[w]
-        bx.scatter(r, yv + rng.uniform(-0.2, 0.2, len(r)), s=30, color=REG[w], alpha=0.9, edgecolor=PANEL,
+        bx.scatter(r, yv + rng.uniform(-0.2, 0.2, len(r)), s=30, color=REG[w], alpha=0.9, edgecolor="#fafbfc",
                    linewidth=0.8, zorder=4)
         bx.scatter([np.median(r)], [yv], s=150, marker="|", color=INK, linewidth=2.2, zorder=5)
     bx.set_xscale("log")
