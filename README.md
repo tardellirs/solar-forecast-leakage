@@ -39,7 +39,7 @@ flux actually measures:
 
 <p align="center">
   <img src="figures/v2/fig03_lead.png" width="49%" alt="Error against effective lead for smoothed and raw inputs">
-  <img src="figures/v2/fig06_leak.png" width="49%" alt="Error ratio of decomposition regimes against no decomposition">
+  <img src="figures/v2/fig05_leak.png" width="49%" alt="Error ratio of decomposition regimes against no decomposition">
 </p>
 
 ## Repository layout

@@ -43,6 +43,7 @@ nets-decomp:
 checks:
 	$(PY) scripts/filter_weights.py
 	$(PY) scripts/closing_checks.py > results/closing_checks.txt
+	$(PY) scripts/vmd_periods.py > results/vmd_periods.txt
 	$(PY) scripts/jeon_metrics.py > results/jeon_metrics.txt
 	{ for a in 1000 5000; do echo "=== separate_block_spectra.py $$a"; $(PY) scripts/separate_block_spectra.py $$a; \
 	    echo "=== separate_block_counterfactual.py $$a 12"; $(PY) scripts/separate_block_counterfactual.py $$a 12; done; \

@@ -1,6 +1,6 @@
 """Prototype figures in the new style (review/restructure-plan.md, Sections 3 and 4). No model is refitted.
 
-    .venv-fig/bin/python -I scripts/figures_v2.py      -> figures/v2/fig03_lead.{pdf,png}, fig06_leak.{pdf,png}
+    .venv-fig/bin/python -I scripts/figures_v2.py      -> figures/v2/fig03_lead.{pdf,png}, fig05_leak.{pdf,png}
 
 Fig. 2  fig:lead   (a) what a centred 13-month target needs, on the observed rise of Cycle 23;
                    (b) pooled RMSE of the smoothed SSN against effective lead L, with the 13 test cycles;
@@ -384,7 +384,7 @@ def fig_leak():
     print(f"fig6: panel (a) shows Cycle {c_a}; per-cycle ratios beyond the axis: "
           + ", ".join(f"{w} h={h} C{CYCLES[k]}={ratio[w, h][k]:.2f}" for w in REGIMES for h in HORIZONS
                       for k in np.flatnonzero(ratio[w, h] > hi)))
-    return fs.save(fig, OUT, "fig06_leak")
+    return fs.save(fig, OUT, "fig05_leak")
 
 
 # ================================================================ shared readers
@@ -635,7 +635,7 @@ def fig_refs():
     check("fig3 caption: models whose 95% interval lies below 1 at L=1", sum(ci[m, 1][1] < 1 for m in models3), 3, 0)
     check("fig3 caption: (model, lead) pairs with L>=6 whose 95% interval excludes 1",
           sum(not (ci[m, L][0] <= 1 <= ci[m, L][1]) for m in models3 for L in HORIZONS[1:]), 0, 0)
-    return fs.save(fig, OUT, "fig04_refs")
+    return fs.save(fig, OUT, "fig10_refs")
 
 
 # ================================================================ Fig. 7
@@ -704,7 +704,7 @@ def fig_controls():
     check("fig7 surrogates (median, min, max), AR(1), white noise vs decomp_summary.txt (modes + raw), max abs diff", worst, 0.0, 0.00501)
     check("fig7 headline: global, SSN, h=1", round(val("ssn", "global", 1), 3), 0.121, 0)
     check("fig7 headline: global, AR(1), h=6", round(val("ar1", "global", 6), 2), 0.31, 0)
-    return fs.save(fig, OUT, "fig07_controls")
+    return fs.save(fig, OUT, "fig06_controls")
 
 
 # ================================================================ Fig. 8
@@ -802,7 +802,7 @@ def fig_matrix():
     n_caus = int(sum((M[w, a] < 1).sum() for w in ("causal_fixed", "causal_expand") for a in alphas))
     print(f"fig8: causal cells below 1 (ridge): {n_caus} of 72; largest ridge ratio "
           f"{max(v.max() for v in M.values()):.1f}; largest network ratio {max(v.max() for v in N.values()):.1f}")
-    return fs.save(fig, OUT, "fig08_matrix")
+    return fs.save(fig, OUT, "fig07_matrix")
 
 
 # ================================================================ Fig. 5
@@ -941,7 +941,7 @@ def fig_modes():
           max(abs(share[a_][m] - (1 - w0[a_, m]) / 2) for a_ in (200, 1000, 5000) for m in range(4)), 0.0, 0.002)
     print(f"fig5: change of the global modes AT the origin t (modes 1-4): {np.round(d['change_at_t'], 2)}; the 36.53 of "
           f"the diagnostic is mode {mm + 1} at t{mt - t:+d} months")
-    return fs.save(fig, OUT, "fig05_modes")
+    return fs.save(fig, OUT, "fig04_modes")
 
 
 # ================================================================ Fig. 9
@@ -1060,7 +1060,7 @@ def fig_instab():
     check("fig9 saved no-decomposition forecast (configuration chosen on validation) is one of the tabulated runs",
           min(abs(round(float(np.sqrt(sse0[12, 1] / len(keep["y"]))), 1) - v) for v in none_l), 0.0, 1e-9)
     print(f"fig9: Cycle 12 h=1: largest |forecast| = {big:.0f} (inside the axis); per-cycle ratios h=1: {np.round(M[:, 0], 2)}")
-    return fs.save(fig, OUT, "fig09_instab")
+    return fs.save(fig, OUT, "fig08_instab")
 
 
 # ================================================================ Fig. 10
@@ -1162,7 +1162,7 @@ def fig_resolve():
     check("fig10 headline: smallest mde80 of the causal ratios (%)", round(min(causal), 1), 4.4, 0)
     check("fig10 headline: largest mde80 of the causal ratios (%)", round(max(causal), 1), 11.8, 0)
     check("fig10 AR-B / McNish-Lincoln at L=1 (closing_checks.txt part 2)", cc["AR-B / mcnish_lincoln_1949"][0][0], 0.874, 0)
-    return fs.save(fig, OUT, "fig10_resolve")
+    return fs.save(fig, OUT, "figR_resolve")
 
 
 # ================================================================ strips of per-cycle ratios (appendix figures)
@@ -1402,7 +1402,7 @@ def fig_methods():
     check("fig10 CEEMDAN global h=1", round(v(3, "global", 1), 2), 0.59, 0)
     causal = [v(i, w, h) for i in range(4) for w in ("causal_expand", "causal_fixed") for h in HORIZONS]
     check("fig10 causal ratios, all methods and horizons: max |ratio - 1|", round(max(abs(c - 1) for c in causal), 2), 0.02, 0.005)
-    return fs.save(fig, OUT, "fig10_methods")
+    return fs.save(fig, OUT, "fig09_methods")
 
 
 # ================================================================ ESM figure: Fig. 6 for the wavelet and CEEMDAN

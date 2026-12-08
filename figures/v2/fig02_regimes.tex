@@ -8,7 +8,7 @@
 \usepackage{amsmath}
 \usepackage[paperwidth=12cm,paperheight=6.5cm,margin=0cm]{geometry}
 \usepackage{tikz}
-\usetikzlibrary{patterns}
+\usetikzlibrary{patterns,arrows.meta}
 \pagestyle{empty}
 \definecolor{ink}{HTML}{222222}
 \definecolor{rglobal}{HTML}{D55E00}
@@ -46,6 +46,7 @@
   \fill[rglobal] (\xa,4.20) rectangle (\xo,4.50);
   \fill[rglobal!35] (\xo,4.20) rectangle (\xe,4.50);
   \fill[pattern=north east lines,pattern color=rglobal] (\xo,4.20) rectangle (\xe,4.50);
+  \draw[rglobal,line width=1.1pt,-{Latex[length=3.2pt,width=3.6pt]}] (\xe,4.35) -- (10.50,4.35);   % continues to the end of the record (2022)
   % ---- separate blocks: fitting block, test block
   \node[anchor=east] at (3.62,3.20) {separate blocks};
   \fill[rseparate] (\xa,3.33) rectangle (\xt,3.57);

@@ -1,0 +1,7 @@
+monthly SSN, 3288 months (whole record before 2023), global VMD, tau = 0, at most 500 iterations
+K=4 alpha=   200 it=383 conv=1  centre periods (months):   605.5    11.2     4.7     2.6   share of 8-15 yr power: 1.00 0.00 0.00 0.00
+K=4 alpha=  1000 it=254 conv=1  centre periods (months):   668.2    12.8     5.1     3.1   share of 8-15 yr power: 1.00 0.00 0.00 0.00
+K=4 alpha=  5000 it=126 conv=1  centre periods (months):   919.6    13.7     5.1     2.9   share of 8-15 yr power: 1.00 0.00 0.00 0.00
+K=8 alpha=   200 it=499 conv=0  centre periods (months):  9316.8   117.5    13.8     7.8     5.0     3.7     2.8     2.2   share of 8-15 yr power: 0.01 0.99 0.00 0.00 0.00 0.00 0.00 0.00
+K=8 alpha=  1000 it=391 conv=1  centre periods (months): 10951.9   119.8    13.8     8.1     5.1     3.8     2.9     2.2   share of 8-15 yr power: 0.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00
+K=8 alpha=  5000 it=498 conv=1  centre periods (months): 12276.8   122.4    13.6     8.2     5.1     3.3     2.9     2.3   share of 8-15 yr power: 0.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00
