@@ -49,6 +49,9 @@ MODEL = {"AR": INK, "ridge": INK, "LSTM": "#009E73", "DLinear": "#CC79A7",
          "ML": GREY["dark"], "persistence": GREY["mid"], "climatology": GREY["light"]}
 MODEL_MARKER = {"AR": "o", "ridge": "o", "LSTM": "s", "DLinear": "^", "ML": "D"}
 PALETTE_CATEGORICAL = ("#D55E00", "#E69F00", "#0072B2", "#56B4E9", "#009E73", "#CC79A7")
+# single-hue blue sequence for the data overview (Fig. 1): blocks light to dark, pale test shading, dark series
+BLOCK = {"train": "#C6DBEF", "val": "#6BAED6", "test": "#08519C"}
+SHADE_TEST, SERIES_DARK = "#EAF2FA", "#08306B"
 
 
 def diverging():
@@ -139,10 +142,14 @@ def cycle_points(ax, x, y, color, **kw):
                    alpha=A_POINT, zorder=3, clip_on=False, **kw)
 
 
-def pooled_mark(ax, x, ratio, lo, hi, color, marker="D", ms=MS_AGG):
-    """Pooled ratio: diamond with a white edge; interval as a 0.9 pt bar without caps."""
+def pooled_mark(ax, x, ratio, lo, hi, color, marker="D", ms=MS_AGG, hollow=False):
+    """Pooled ratio: diamond with a white edge (hollow: white fill, coloured edge); interval as a 0.9 pt bar
+    without caps."""
     ax.plot([x, x], [lo, hi], color=color, lw=LW_CI, solid_capstyle="butt", zorder=4)
-    ax.plot([x], [ratio], ls="none", marker=marker, ms=ms, mfc=color, mec="white", mew=MEW_AGG, zorder=5)
+    if hollow:
+        ax.plot([x], [ratio], ls="none", marker=marker, ms=ms, mfc="white", mec=color, mew=LW_CI, zorder=5)
+    else:
+        ax.plot([x], [ratio], ls="none", marker=marker, ms=ms, mfc=color, mec="white", mew=MEW_AGG, zorder=5)
 
 
 def handle(color=INK, marker=None, ls="-", lw=LW_DATA, ms=3.5, mfc=None, alpha=1.0, mec=None):

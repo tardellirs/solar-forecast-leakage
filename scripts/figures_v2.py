@@ -239,6 +239,16 @@ REGIMES = ("global", "separate", "causal_fixed", "causal_expand")
 HORIZONS = (1, 6, 12, 24)
 CYCLES = tuple(range(12, 25))
 USE_MAIN = "modes_plus_raw"   # headline use of the modes: reconstructs the input and nests the undecomposed model
+USE_PLANNED = "mode_sum"      # pre-specified use: one model per mode, forecasts summed (deviation D21)
+# Ratio [95% interval] of the planned variant as printed in ESM Table S26 (formerly body Table 3), checked below
+PLANNED_TABLE = {("global", 1): (0.496, 0.479, 0.514), ("global", 6): (0.481, 0.451, 0.522),
+                 ("global", 12): (0.676, 0.629, 0.735), ("global", 24): (0.825, 0.764, 0.895),
+                 ("separate", 1): (0.520, 0.479, 0.585), ("separate", 6): (2.105, 0.768, 3.464),
+                 ("separate", 12): (0.856, 0.729, 1.024), ("separate", 24): (0.936, 0.852, 1.047),
+                 ("causal_fixed", 1): (1.135, 1.084, 1.186), ("causal_fixed", 6): (1.144, 1.061, 1.232),
+                 ("causal_fixed", 12): (1.213, 1.114, 1.296), ("causal_fixed", 24): (1.160, 1.075, 1.225),
+                 ("causal_expand", 1): (1.094, 1.067, 1.123), ("causal_expand", 6): (1.060, 1.014, 1.098),
+                 ("causal_expand", 12): (1.042, 0.991, 1.084), ("causal_expand", 24): (1.026, 0.970, 1.067)}
 TICK_NAME = {"global": "global", "separate": "separate", "causal_fixed": "causal, fixed",
              "causal_expand": "causal, expanding"}
 
@@ -250,21 +260,15 @@ def load_pred(where, c):
 
 
 def fig_leak():
-    r"""Caption draft (paste into LaTeX):
+    r"""Caption: see artigo/paper/results.tex, fig:leak (the LaTeX file is the master copy).
 
-    \caption{A decomposition that sees the whole record lowers the apparent error in every one of the 13 test
-    cycles; a causal decomposition leaves it unchanged, and separate blocks make it erratic. (a) Solar Cycle 20,
-    forecasts made six months ahead: observed monthly sunspot number (black) and ridge forecasts without
-    decomposition (grey), with the global decomposition (orange) and with the causal expanding-window
-    decomposition (blue); below, their absolute errors. The cycle shown is the one with the median ratio for the
-    global regime at this horizon. (b) RMSE ratio to no decomposition for the four regimes and four horizons $h$:
-    one point per test cycle, diamond = ratio pooled over the cycles, bar = 95\% block-bootstrap interval. One
-    cycle lies beyond the axis (arrowhead). Modes and raw series as inputs, $\alpha=1000$; below 1 means lower
-    apparent error than without decomposition.}
+    Panel (b) draws the main variant (USE_MAIN, filled diamonds, per-cycle points) and the planned, pre-specified
+    variant (USE_PLANNED, hollow diamonds, pooled ratio and interval only; deviation D21). The planned values are
+    checked against ESM Table S26 (PLANNED_TABLE).
     % src: scripts/figures_v2.py fig_leak; results/decomp_pred/ssn_{none_a0,global_a1000,separate_a1000,
     %      causal_fixed_a1000,causal_expand_a1000}_c{12..24}.npz (h*|modes_plus_raw|float32, h*|direct|float32);
-    %      results/decomp_inference.csv (use modes_plus_raw: ratio, ci132_lo, ci132_hi); medians checked against
-    %      results/decomp_summary.txt
+    %      results/decomp_inference.csv (uses modes_plus_raw and mode_sum: ratio, ci132_lo, ci132_hi); medians
+    %      checked against results/decomp_summary.txt
     """
     pred = {(w, c): load_pred(w, c) for w in ("none",) + REGIMES for c in CYCLES}
     sse = {}
@@ -277,6 +281,9 @@ def fig_leak():
     inf = {(r["where"], int(r["lead"])): r for r in read("decomp_inference.csv")
            if r["series"] == "ssn" and float(r["alpha"]) == 1000.0 and r["use"] == USE_MAIN}
     assert len(inf) == 16
+    inf_p = {(r["where"], int(r["lead"])): r for r in read("decomp_inference.csv")
+             if r["series"] == "ssn" and float(r["alpha"]) == 1000.0 and r["use"] == USE_PLANNED}
+    assert len(inf_p) == 16
 
     # the cycle of panel (a): fixed rule, the median of the 13 global ratios at h = 6
     h_a = 6
@@ -286,10 +293,11 @@ def fig_leak():
     yr = 1749 + (tau + 0.5) / 12
     rmse = {w: np.sqrt(sse[w, c_a, h_a] / len(y)) for w in ("none", "global", "causal_expand")}
 
-    fig = fs.figure(12.0)
+    fig_h, up = 12.4, 0.4   # 0.4 cm more than before for the third legend row (planned variant)
+    fig = fs.figure(fig_h)
     L, Wd = 1.45, 10.27
-    ax = fs.axes_cm(fig, L, 7.75, Wd, 3.45)
-    er = fs.axes_cm(fig, L, 5.95, Wd, 1.55, sharex=ax)
+    ax = fs.axes_cm(fig, L, 7.75 + up, Wd, 3.45)
+    er = fs.axes_cm(fig, L, 5.95 + up, Wd, 1.55, sharex=ax)
     col = {"none": fs.GREY["mid"], "global": fs.REGIME["global"], "causal_expand": fs.REGIME["causal_expand"]}
     lw = {"none": fs.LW_DATA, "global": fs.LW_MAIN, "causal_expand": fs.LW_DATA}
     zo = {"none": 3, "causal_expand": 4, "global": 5}
@@ -322,24 +330,29 @@ def fig_leak():
     # ------------------------------------------------ (b) the 13 cycles, by regime and horizon
     gap = 0.22
     fw = (Wd - 3 * gap) / 4
-    jit = fs.jitter(len(CYCLES), 0.17)
+    jit = fs.jitter(len(CYCLES), 0.11)
+    x_pts, x_main, x_plan, ms_plan = -0.25, 0.08, 0.43, fs.MS_AGG - 1.0   # offsets within the slot of a regime
     lo, hi = 0.09, 22.0
     assert min(r_.min() for r_ in ratio.values()) > lo
+    assert all(lo < float(q[k]) < hi for q in inf_p.values() for k in ("ratio", "ci132_lo", "ci132_hi"))
     for j, h in enumerate(HORIZONS):
-        a = fs.axes_cm(fig, L + j * (fw + gap), 1.15, fw, 3.55)
+        a = fs.axes_cm(fig, L + j * (fw + gap), 1.15 + up, fw, 3.55)
         fs.ratio_axis(a, lo, hi, ticks=(0.125, 0.25, 0.5, 1, 2, 4, 8, 16), labels=j == 0)
         for i, w in enumerate(REGIMES):
             r = ratio[w, h]
             inside = r <= hi
-            fs.cycle_points(a, i - 0.14 + jit[inside], r[inside], fs.REGIME[w])
+            fs.cycle_points(a, i + x_pts + jit[inside], r[inside], fs.REGIME[w])
             for k in np.flatnonzero(~inside):  # beyond the axis: drawn at the edge, with its value
-                a.plot([i - 0.14 + jit[k]], [hi * 0.93], marker="^", ms=3.2, mfc=fs.REGIME[w], mec="white", mew=0.25,
+                a.plot([i + x_pts + jit[k]], [hi * 0.93], marker="^", ms=3.2, mfc=fs.REGIME[w], mec="white", mew=0.25,
                        ls="none", zorder=3, clip_on=False)
-                a.text(i + 0.17, hi * 0.86, f"cycle {CYCLES[k]}:\n{r[k]:.1f}", ha="right", va="top",
-                       fontsize=fs.FS_CELL, linespacing=1.1)
+                a.text(i + x_pts + jit[k] + 0.13, hi * 0.93, f"cycle {CYCLES[k]}: {r[k]:.1f}", ha="left",
+                       va="center", fontsize=fs.FS_CELL)
             q = inf[w, h]
-            fs.pooled_mark(a, i + 0.27, float(q["ratio"]), float(q["ci132_lo"]), float(q["ci132_hi"]), fs.REGIME[w])
-        a.set_xlim(-0.6, 3.6)
+            fs.pooled_mark(a, i + x_main, float(q["ratio"]), float(q["ci132_lo"]), float(q["ci132_hi"]), fs.REGIME[w])
+            q = inf_p[w, h]
+            fs.pooled_mark(a, i + x_plan, float(q["ratio"]), float(q["ci132_lo"]), float(q["ci132_hi"]), fs.REGIME[w],
+                           ms=ms_plan, hollow=True)
+        a.set_xlim(-0.5, 3.64)
         a.set_xticks([])
         fs.facet_header(a, f"$h = {h}$ month" + ("s" if h > 1 else ""))
         if j == 0:
@@ -347,13 +360,19 @@ def fig_leak():
             fs.panel_label(a, "b", dx=-1.35, dy=0.12)
     x0 = 1.05 / 12.0
     fig.legend([fs.handle(fs.REGIME[w], marker="D", ls="none", ms=fs.MS_AGG - 0.5, mec="white") for w in REGIMES],
-               [fs.REGIME_NAME[w] for w in REGIMES], loc="lower left", bbox_to_anchor=(x0 - 0.012, 0.42 / 12),
+               [fs.REGIME_NAME[w] for w in REGIMES], loc="lower left", bbox_to_anchor=(x0 - 0.012, 0.78 / fig_h),
                ncol=4, handletextpad=0.1, columnspacing=1.0, borderaxespad=0)
     fig.legend([fs.handle(fs.GREY["dark"], marker="o", ls="none", ms=fs.MS_CYCLE, alpha=fs.A_POINT),
-                fs.handle(fs.GREY["dark"], marker="D", ls="none", ms=fs.MS_AGG - 0.5, mec="white")],
-               ["one test cycle", "pooled over the 13 cycles; bar: 95\\% block-bootstrap interval"],
-               loc="lower left", bbox_to_anchor=(x0 - 0.012, 0.06 / 12), ncol=2, handletextpad=0.1,
+                fs.handle(fs.GREY["dark"], marker="D", ls="none", ms=fs.MS_AGG - 0.5, mec="white"),
+                fs.handle(fs.GREY["dark"], marker="|", ls="none", ms=6.0, lw=fs.LW_CI)],
+               ["one test cycle", "pooled over the 13 cycles", "95\\% block-bootstrap interval"],
+               loc="lower left", bbox_to_anchor=(x0 - 0.012, 0.42 / fig_h), ncol=3, handletextpad=0.1,
                columnspacing=1.0, borderaxespad=0)
+    fig.legend([fs.handle(fs.GREY["dark"], marker="D", ls="none", ms=fs.MS_AGG - 0.5, mec="white"),
+                fs.handle(fs.GREY["dark"], marker="D", ls="none", ms=ms_plan - 0.5, mfc="white")],
+               ["main variant: modes and raw lags", "planned variant: one model per mode, summed"],
+               loc="lower left", bbox_to_anchor=(x0 - 0.012, 0.06 / fig_h), ncol=2, handletextpad=0.1,
+               columnspacing=0.6, borderaxespad=0)
 
     # ------------------------------------------------ checks against the result files
     worst_r = worst_m = 0.0
@@ -374,6 +393,10 @@ def fig_leak():
     check("fig6 headline (modes + raw): global, h=1", round(float(inf["global", 1]["ratio"]), 3), 0.121, 0)
     check("fig6 headline (modes + raw): global, h=24", round(float(inf["global", 24]["ratio"]), 3), 0.583, 0)
     check("fig6 headline (modes + raw): causal expanding, h=1", round(float(inf["causal_expand", 1]["ratio"]), 3), 0.996, 0)
+    worst_t = max(abs(round(float(inf_p[w, h][k]), 3) - want[n])
+                  for (w, h), want in PLANNED_TABLE.items() for n, k in enumerate(("ratio", "ci132_lo", "ci132_hi")))
+    check("fig6 planned variant (mode_sum): ratio and interval vs ESM Table S26 (16 cells x 3), max abs diff", worst_t, 0.0, 1e-9)
+    check("fig6 D21 disclosure: planned global, h=1", round(float(inf_p["global", 1]["ratio"]), 3), 0.496, 0)
     check("fig6 caption: cycle of panel (a)", c_a, 20, 0)
     check("fig6 caption: (cycle, horizon) pairs in which the global regime is below 1", int(sum((ratio["global", h] < 1).sum() for h in HORIZONS)), 52, 0)
     check("fig6 caption: causal expanding, pooled ratios within 3% of 1 (of 4)",
@@ -432,7 +455,7 @@ def fig_data():
     Lm, Wd = 1.15, 10.55
     yr = lambda i: 1749 + np.asarray(i) / 12  # noqa: E731
     x_end = 2030.0
-    tone = {"train": "#D4D4D4", "val": "#8E8E8E", "test": fs.INK}
+    tone = fs.BLOCK   # training / validation / test: light to dark blue
 
     def reserve(ax, label):
         ax.axvspan(2023.0, x_end, facecolor="none", edgecolor=fs.GREY["mid"], hatch="/////", lw=0, zorder=0)
@@ -446,11 +469,11 @@ def fig_data():
     assert len(RAW) == RESERVE and yr(k[-1]) < 2023.0   # nothing from the reserve exists in memory
     for c in range(12, 25):
         if c % 2 == 0:
-            ax.axvspan(yr(MINS[c]), yr(MINS[c + 1]), color=fs.SHADE, lw=0, zorder=0)
+            ax.axvspan(yr(MINS[c]), yr(MINS[c + 1]), color=fs.SHADE_TEST, lw=0, zorder=0)
         ax.text(yr((MINS[c] + MINS[c + 1]) / 2), 0.985, str(c), transform=ax.get_xaxis_transform(), ha="center",
                 va="top", fontsize=fs.FS_CELL)
     ax.plot(yr(k), RAW, color=fs.GREY["light"], lw=0.35, zorder=2)
-    ax.plot(yr(k), SM, color=fs.INK, lw=fs.LW_DATA, zorder=3)
+    ax.plot(yr(k), SM, color=fs.SERIES_DARK, lw=fs.LW_DATA, zorder=3)
     reserve(ax, False)
     ax.set_xlim(1749, x_end)
     ax.set_ylim(0, 440)
@@ -488,11 +511,11 @@ def fig_data():
     axf = fs.axes_cm(fig, Lm, 1.55, Wd, 2.25)
     for c in (22, 23, 24):
         if c % 2 == 0:
-            axf.axvspan(fy(fmins[c]), fy(fmins[c + 1]), color=fs.SHADE, lw=0, zorder=0)
+            axf.axvspan(fy(fmins[c]), fy(fmins[c + 1]), color=fs.SHADE_TEST, lw=0, zorder=0)
         axf.text(fy((fmins[c] + fmins[c + 1]) / 2), 0.985, str(c), transform=axf.get_xaxis_transform(), ha="center",
                  va="top", fontsize=fs.FS_CELL)
     axf.plot(fy(np.arange(n)), f, color=fs.GREY["light"], lw=0.3, zorder=2, rasterized=True)
-    axf.plot(fy(np.arange(n)), sm, color=fs.INK, lw=fs.LW_DATA, zorder=3)
+    axf.plot(fy(np.arange(n)), sm, color=fs.SERIES_DARK, lw=fs.LW_DATA, zorder=3)
     reserve(axf, False)
     axf.set_xlim(fy(0) - 1, x_end)
     axf.set_ylim(50, 400)

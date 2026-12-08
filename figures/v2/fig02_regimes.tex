@@ -1,12 +1,13 @@
 % Fig. 4 (fig:regimes): what each decomposition regime sees. Schematic, not to scale.
 % Compiled and checked by scripts/figures_v2.py (fig_regimes): the four numbers given to the change macro must equal
 % results/decomp_diag.txt lines 4-7, and the colours must be those of scripts/figstyle.py.
-% standalone.cls is not installed here; the page is set to the figure size (12 cm x 6.5 cm) with geometry instead.
+% standalone.cls is not installed here; the page is set to the figure size (12 cm x 10.1 cm) with geometry instead.
+% Panel (a): where each decomposition is computed. Panel (b): what the model reads (scripts/decomp_matrix.py, design()).
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath}
-\usepackage[paperwidth=12cm,paperheight=6.5cm,margin=0cm]{geometry}
+\usepackage[paperwidth=12cm,paperheight=10.1cm,margin=0cm]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{patterns,arrows.meta}
 \pagestyle{empty}
@@ -21,7 +22,9 @@
 \begin{document}
 \noindent
 \begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7}{8.4}\selectfont,text=ink,line cap=butt]
-  \useasboundingbox (0,0) rectangle (12,6.5);
+  \useasboundingbox (0,0) rectangle (12,10.1);
+  \node[anchor=north west,inner sep=0pt,font=\fontsize{8}{9.6}\selectfont] at (0,10.1) {(a)};
+  \begin{scope}[yshift=3.6cm]
   % horizontal positions: start of record, (break), validation, test, origin t, target, end of test
   \def\xa{3.75} \def\xv{4.95} \def\xt{8.20} \def\xo{8.65} \def\xh{8.95} \def\xe{10.10}
   \def\xs{5.95}  % start of the separate test block: 156 months before the test cycle
@@ -71,5 +74,44 @@
   \fill[ink!25] (\xa,0.28) rectangle (4.35,0.52);
   \fill[pattern=north east lines,pattern color=ink!70] (\xa,0.28) rectangle (4.35,0.52);
   \node[anchor=west] at (4.47,0.40) {samples after the origin};
+  \end{scope}
+  % ================= panel (b): the three uses of the modes, all scored against the raw series
+  \node[anchor=north west,inner sep=0pt,font=\fontsize{8}{9.6}\selectfont] at (0,3.60) {(b)};
+  \tikzset{inp/.style={draw=ink!60,fill=train!45,line width=0.4pt,inner sep=2.2pt,minimum height=0.36cm},
+           mdl/.style={draw=ink,fill=white,line width=0.5pt,inner sep=2.2pt,minimum height=0.36cm},
+           res/.style={inner sep=1.5pt},
+           arr/.style={ink,line width=0.5pt,-{Latex[length=2.6pt,width=2.8pt]}}}
+  % main variant
+  \node[anchor=north] at (1.95,3.50) {main variant};
+  \node[inp] (ax) at (1.05,2.75) {lags of $x$};
+  \node[inp] (am) at (2.80,2.75) {lags of $m_{1\ldots4}$};
+  \node[mdl] (ar) at (1.95,2.05) {one ridge model};
+  \node[res] (ao) at (1.95,0.62) {$\hat{x}(t+h)$};
+  \draw[arr] (ax.south) -- (ar.north west -| ax.south);
+  \draw[arr] (am.south) -- (ar.north east -| am.south);
+  \draw[arr] (ar) -- (ao);
+  % planned variant
+  \node[anchor=north] at (6.35,3.50) {planned variant};
+  \foreach \k/\x in {1/4.55,2/5.70,3/6.85,4/8.00} {
+    \node[inp,inner sep=1.6pt] (pi\k) at (\x,2.75) {$m_\k$ lags};
+    \node[mdl,inner sep=1.6pt] (pr\k) at (\x,2.05) {ridge};
+    \draw[arr] (pi\k) -- (pr\k);
+  }
+  \node[draw=ink,circle,inner sep=0.6pt,line width=0.5pt] (ps) at (6.35,1.30) {$\Sigma$};
+  \foreach \k in {1,2,3,4} {\draw[arr] (pr\k.south) -- (ps);}
+  \node[res] (po) at (6.35,0.62) {$\hat{x}(t+h)$};
+  \draw[arr] (ps) -- (po);
+  \node[anchor=north,align=center,text=ink!60,inner sep=1pt] at (7.95,1.30) {residual $x-\Sigma_k\, m_k$\\is not forecast};
+  % modes only
+  \node[anchor=north] at (10.40,3.50) {modes only};
+  \node[inp] (mm) at (10.40,2.75) {lags of $m_{1\ldots4}$};
+  \node[mdl] (mr) at (10.40,2.05) {one ridge model};
+  \node[res] (mo) at (10.40,0.62) {$\hat{x}(t+h)$};
+  \draw[arr] (mm) -- (mr);
+  \draw[arr] (mr) -- (mo);
+  % separators and footer
+  \foreach \x in {3.85,8.90} {\draw[ink!25,line width=0.4pt] (\x,0.45) -- (\x,3.45);}
+  \draw[ink!25,line width=0.4pt] (0.3,0.38) -- (11.9,0.38);
+  \node[anchor=south] at (6.1,0.0) {each forecast is scored against the raw series $x(t+h)$};
 \end{tikzpicture}
 \end{document}
