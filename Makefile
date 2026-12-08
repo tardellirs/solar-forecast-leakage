@@ -58,7 +58,6 @@ reserve-dryrun:
 figures:
 	$(FIGPY) scripts/fig_modes_data.py
 	$(FIGPY) scripts/figures_v2.py
-	$(FIGPY) scripts/social_card.py
 
 # protocol sensitivity analyses (D20): sunspot record from 1849, adjusted F10.7 (decomposition: about 45 min on 7 cores)
 sensitivity:
