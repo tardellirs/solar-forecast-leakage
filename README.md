@@ -6,10 +6,11 @@
 [![Protocol: SHA-256](https://img.shields.io/badge/protocol-SHA--256%20%2B%20deviation%20log-informational.svg)](docs/protocolo.md)
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24974394.svg)](https://doi.org/10.5281/zenodo.24974394)
 [![Protocol DOI](https://img.shields.io/badge/protocol%20DOI-10.5281%2Fzenodo.24974241-blue.svg)](https://doi.org/10.5281/zenodo.24974241)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.13495-b31b1b.svg)](https://arxiv.org/abs/2612.13495)
 
 Code, protocol, deviation log and results for the paper
 
-> **Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices** (manuscript in preparation).
+> **Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices**, T. R. C. Stekel, preprint [arXiv:2612.13495](https://arxiv.org/abs/2612.13495) (2026).
 
 The study asks how two common pre-processing steps change what a forecast of the sunspot number or of the F10.7 radio
 flux actually measures:
@@ -145,8 +146,12 @@ as declared in the protocol (Section 2), the pilot touched the 2023+ segment onc
 
 ## Citation
 
-If you use this code, please cite the paper (reference to be added on acceptance) and this repository
-(`CITATION.cff`).
+If you use this code, please cite the paper and this repository (`CITATION.cff`):
+
+> Stekel, T. R. C. (2026). Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity
+> Indices. arXiv:2612.13495. https://doi.org/10.48550/arXiv.2612.13495
+
+The journal reference will be added on publication.
 
 ## License
 

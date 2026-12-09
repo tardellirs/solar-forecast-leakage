@@ -18,3 +18,17 @@ keywords:
   - forecast verification
   - data leakage
   - variational mode decomposition
+preferred-citation:
+  type: article
+  title: "Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices"
+  authors:
+    - family-names: Stekel
+      given-names: Tardelli Ronan Coelho
+      orcid: "https://orcid.org/0000-0002-3135-3656"
+  year: 2026
+  doi: 10.48550/arXiv.2612.13495
+  url: "https://arxiv.org/abs/2612.13495"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.13495"
+      description: arXiv preprint
