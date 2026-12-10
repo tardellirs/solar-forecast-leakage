@@ -7,6 +7,7 @@
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24974394.svg)](https://doi.org/10.5281/zenodo.24974394)
 [![Protocol DOI](https://img.shields.io/badge/protocol%20DOI-10.5281%2Fzenodo.24974241-blue.svg)](https://doi.org/10.5281/zenodo.24974241)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.13495-b31b1b.svg)](https://arxiv.org/abs/2612.13495)
+[![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-solar--forecast--leakage-yellow.svg)](https://huggingface.co/datasets/tardellirs/solar-forecast-leakage)
 
 Code, protocol, deviation log and results for the paper
 
@@ -51,6 +52,7 @@ scripts/     every analysis, one script per step (see "Pipeline")
 results/     text and CSV outputs that every number in the paper is taken from
 figures/     v2/: the paper's figures (PDF and PNG) by scripts/figures_v2.py
 data/        input data are not redistributed: scripts/get_data.py downloads and verifies them
+             (forecasts and series as used are on the Hugging Face Hub, see "Data")
 tests/       fast checks of the core components (VMD port, causality of the references, smoothing)
 ```
 
@@ -83,6 +85,17 @@ analysed window only (rows before 2023), against the files retrieved on 2026-12-
 reproduce the reserve results exactly, since its last months are provisional and get revised.
 
 Data are © their providers and are used under their terms; please cite them as indicated in the paper.
+
+**Forecasts on Hugging Face.** Every test-period forecast behind the paper (about 8.5 million rows, each with its
+information date and effective lead), the per-cycle scores, the synthetic controls and the input series as used are
+on the Hugging Face Hub as [`tardellirs/solar-forecast-leakage`](https://huggingface.co/datasets/tardellirs/solar-forecast-leakage)
+(Parquet, CC BY-NC 4.0 because of the SILSO terms). A new forecast can be scored there against the published models
+at equal information dates without rerunning this pipeline:
+
+```python
+from datasets import load_dataset
+ds = load_dataset("tardellirs/solar-forecast-leakage", "lead_time_forecasts")
+```
 
 ## Pipeline
 
